@@ -58,7 +58,7 @@ button:disabled { cursor: not-allowed; }
 }
 @keyframes containerIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
 .game-title { display: flex; align-items: center; justify-content: flex-start; gap: 0; flex-wrap: nowrap; margin: 0 0 14px; text-align: left; }
-.game-title h1 { flex: 0 0 auto; white-space: nowrap; font-family: 'Nunito', sans-serif; font-size: 8.8px; font-weight: 600; margin: 0; color: #8994a8; letter-spacing: .3px; }
+.game-title h1 { flex: 0 0 auto; white-space: nowrap; font-family: 'Nunito', sans-serif; font-size: 13.2px; font-weight: 600; margin: 0; color: #8994a8; letter-spacing: .3px; }
 .game-title span { color: #c4b5fd; font-size: .88rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
 .game-title .header-spacer { flex: 0 0 auto; white-space: nowrap; font-size: 16px; letter-spacing: 0; }
 .game-title .mode-bar { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; margin: 0; }
@@ -222,7 +222,7 @@ button:disabled { cursor: not-allowed; }
   .header-center { order: -1; }
   .header-left { align-items: center; }
   .header-right { justify-content: center; }
-  .class-board { gap: 13px; margin-bottom: 0; }
+  .class-board { gap: 10px; margin-bottom: 0; }
   .class-ball { width: 76px; height: 76px; font-size: 3.8rem; border-width: 2.5px; }
   .class-ball.active { font-size: 4.56rem; }
   body { padding: 8px 7px 18px; }
@@ -231,7 +231,6 @@ button:disabled { cursor: not-allowed; }
   .game-title .header-spacer { display: none; }
   .game-title .mode-bar { flex-basis: 100%; flex-wrap: wrap; }
   .game-title .mode-btn { flex: 1 1 46%; }
-  .game-title .mode-btn[data-mode="mixed"] { flex-basis: 100%; }
   .game-title span { font-size: .7rem; }
   .group-board { grid-template-columns: 1fr 1fr; gap: 8px; }
   .group-turn { grid-column: 1 / -1; grid-row: 1; min-width: 0; font-size: 1.196rem; }
@@ -284,7 +283,7 @@ button:disabled { cursor: not-allowed; }
   0%, 100% { box-shadow: 0 0 30px rgba(255,60,90,.85), 0 10px 24px rgba(0,0,0,.55), inset 0 -6px 14px rgba(0,0,0,.35), inset 0 6px 14px rgba(255,255,255,.4); }
   50% { box-shadow: 0 0 60px rgba(255,110,140,1), 0 10px 24px rgba(0,0,0,.55), inset 0 -6px 14px rgba(0,0,0,.35), inset 0 6px 14px rgba(255,255,255,.4); }
 }
-.topic-bar { justify-content: center; flex-wrap: wrap; }
+.topic-bar { justify-content: stretch; }
 
 /* Kopfzeile: Timer links | Kugeln Mitte | Utility rechts */
 .header-row { display: grid; grid-template-columns: minmax(230px,1fr) auto minmax(230px,1fr); gap: 16px; align-items: center; margin: 2px 0 14px; }
@@ -295,15 +294,17 @@ button:disabled { cursor: not-allowed; }
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 4px 0 8px; }
 .game-side { display: flex; flex-direction: column; gap: 8px; align-items: center; width: 100%; }
 
-/* Spielauswahl und integrierte Zusatzspiele */
-.mode-bar { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 14px; padding: 7px; border-radius: 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.11); }
-.mode-btn { flex: 1 1 150px; min-height: 44px; padding: 8px 12px; border-radius: 13px; border: 1px solid transparent; background: transparent; color: #c8d5e9; font-size: .84rem; font-weight: 900; transition: background .16s, color .16s, transform .16s, border-color .16s; }
-.mode-btn:hover { background: rgba(255,255,255,.1); color: #fff; transform: translateY(-1px); }
-.mode-btn.active { background: linear-gradient(135deg,#60a5fa,#2563eb); color: #fff; border-color: #93c5fd; box-shadow: 0 4px 14px rgba(37,99,235,.25); }
-.mode-btn[data-mode="multiplication"].active { background: linear-gradient(135deg,#fbbf24,#d97706); color: #3a2200; border-color: #fde68a; }
-.mode-btn[data-mode="target"].active { background: linear-gradient(135deg,#34d399,#059669); border-color: #a7f3d0; }
-.mode-btn[data-mode="signed"].active { background: linear-gradient(135deg,#fb923c,#ea580c); color: #fff; border-color: #fed7aa; }
-.mode-btn[data-mode="mental"].active { background: linear-gradient(135deg,#2dd4bf,#0d9488); color: #fff; border-color: #99f6e4; }
+/* Themenraster: 5 Spalten × 3 Reihen, Mehrfachauswahl */
+.mode-bar { margin: 0 0 14px; padding: 7px; border-radius: 18px; background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.08); }
+.topic-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(27px,auto)); gap: 1px; background: rgba(154,174,220,.065); }
+.mode-btn { min-width: 0; min-height: 27px; height: 100%; padding: 4px 9px; border-radius: 7px; border: 1px solid transparent; background: #141d34; color: #c8d5e9; font-size: .84rem; font-weight: 900; line-height: 1.2; overflow-wrap: anywhere; touch-action: manipulation; transition: background .16s, color .16s, transform .16s, border-color .16s; }
+.mode-btn:hover { background: #1b2742; color: #fff; transform: translateY(-1px); }
+.mode-btn.active { background: rgba(255,90,110,.075); color: #fff; border-color: rgba(255,106,124,.62); animation: topicSelectedBlink 2.2s ease-in-out infinite; }
+.topic-empty { display: block; min-width: 0; min-height: 27px; background: #121a2e; }
+@keyframes topicSelectedBlink {
+  0%, 100% { border-color: rgba(255,90,110,.38); box-shadow: inset 0 0 0 1px rgba(255,90,110,.04), 0 0 5px rgba(255,90,110,.06); }
+  50% { border-color: rgba(255,126,140,.82); box-shadow: inset 0 0 0 1px rgba(255,90,110,.1), 0 0 12px rgba(255,90,110,.2); }
+}
 .target-tools { display: none; gap: 8px; }
 .target-pill-line { display: flex; flex-direction: column; align-items: center; }
 .target-pill-pos { position: relative; width: fit-content; margin: 0 auto; }
@@ -333,9 +334,10 @@ button:disabled { cursor: not-allowed; }
 .rule-row.wide { grid-template-columns: 100px 1fr; }
 .mode-help { margin-top: 14px; padding: 11px 13px; border-radius: 13px; background: rgba(96,165,250,.09); color: #dbe7f8; line-height: 1.5; }
 @media (max-width: 680px) {
-  .mode-bar { gap: 5px; padding: 5px; }
-  .mode-btn { flex-basis: 46%; font-size: .76rem; padding: 7px 8px; }
-  .mode-btn[data-mode="mixed"] { flex-basis: 100%; }
+  .mode-bar { padding: 5px; }
+  .topic-grid { grid-template-rows: repeat(3,minmax(29px,auto)); }
+  .topic-grid .mode-btn { min-height: 29px; font-size: .68rem; padding: 3px 3px; }
+  .topic-empty { min-height: 29px; }
   .target-tools { width: 100%; }
   .target-tools.target-pill-wrap { position: static; margin-top: 10px; }
   .target-tools.target-pill-wrap .btn { position: static; transform: none; margin: 0; }
@@ -371,6 +373,21 @@ button:disabled { cursor: not-allowed; }
   .extra-game-modal .modal-close { margin-top: -8px; margin-right: -6px; }
 }
 
+/* Mobile Kopfzeile bewusst nach den Desktop-Regeln überschreiben */
+@media (max-width: 680px) {
+  .header-row { display: flex; flex-direction: column; width: 100%; gap: 10px; }
+  .header-center { order: -1; width: 100%; }
+  .header-left { width: 100%; align-items: center; }
+  .header-right { width: 100%; min-width: 0; justify-content: center; }
+  .main-controls, .utility-row { width: 100%; max-width: 360px; }
+  .class-board { gap: 10px; margin-bottom: 0; }
+  .class-ball { width: 76px; height: 76px; font-size: 3.8rem; border-width: 2.5px; }
+  .class-ball.active { font-size: 4.56rem; }
+  .orb.o1 { width: 260px; height: 260px; left: 0; top: -100px; }
+  .orb.o2 { width: 240px; height: 240px; right: 0; }
+  .orb.o3 { width: 240px; height: 240px; bottom: -80px; }
+}
+
 </style>
 </head>
 <body>
@@ -378,7 +395,7 @@ button:disabled { cursor: not-allowed; }
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 <main class="container" aria-label="MatheSpielerischLernen">
   <div class="game-title"><h1>© MatheSpielerischLernen · Dipl.-Ing HARBI · V12</h1></div>
-  <nav class="mode-bar topic-bar" id="topicBar" aria-label="Thema wählen"></nav>
+  <nav class="mode-bar topic-bar topic-grid" id="topicBar" aria-label="Themen auswählen – Mehrfachauswahl möglich"></nav>
   <section class="header-row">
     <div class="header-left">
       <div class="timer" id="timer" aria-label="Restzeit">00:30</div>
@@ -436,7 +453,7 @@ button:disabled { cursor: not-allowed; }
       <button type="button" class="btn next-game" id="nextGameBtn" onclick="startNextRoundGame()" style="display:none">NÄCHSTE AUFGABE</button>
     </div>
   </section>
-  <div class="msg" id="msg" role="status" aria-live="polite">Wähle einen Spielmodus.</div>
+  <div class="msg" id="msg" role="status" aria-live="polite">Wähle ein oder mehrere Themen.</div>
   <div class="solution-expression" id="solutionExpression" role="status" aria-live="polite"></div>
   <section class="basket-zone" aria-label="Zahlenauswahl">
     <div class="basket"><div class="ball-grid" id="ballGrid"></div></div>
@@ -446,7 +463,7 @@ button:disabled { cursor: not-allowed; }
 <div class="overlay show" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="modal">
     <h2 id="introTitle">© MatheSpielerischLernen · Dipl.-Ing HARBI · V12</h2>
-    <p><strong>Gruppe R und Gruppe L spielen abwechselnd.</strong> Wählt zuerst oben eure Klasse – die großen roten Kugeln (5, 6, 7 oder 9). Danach erscheinen die passenden Themen. In jeder Klasse gibt es eine „Gemischte Jagd“: Dort kommen alle Themen dieser Klasse zufällig abwechselnd dran. Schwierigkeit und Countdown passen sich automatisch an.</p>
+    <p><strong>Gruppe R und Gruppe L spielen abwechselnd.</strong> Wählt zuerst oben eure Klasse – die großen roten Kugeln (5, 6, 7 oder 9). Alle Themen sind zunächst ausgewählt und ihre Rahmen blinken dezent rot. Per Mausklick oder Fingertipp könnt ihr einzelne Themen herausnehmen oder wieder hinzufügen. Die Aufgaben aller ausgewählten Themen kommen zufällig abwechselnd ins Spiel. Schwierigkeit und Countdown passen sich automatisch an.</p>
     <div class="mode-help"><strong>1×1-Fokus:</strong> Der Trainer enthält alle 180 Aufgaben der Reihen 4 bis 15 mit dem zweiten Faktor 1 bis 15. Fehler werden automatisch später wiederholt.</div>
     <div class="name-fields">
       <label class="name-field" for="groupNameInputR">Name für Gruppe R<input id="groupNameInputR" type="text" placeholder="Name eingeben" maxlength="16" autocomplete="off"></label>
@@ -487,18 +504,25 @@ button:disabled { cursor: not-allowed; }
     <button type="button" class="modal-close" onclick="closeRules()" aria-label="Regeln schließen">×</button>
     <h2 id="rulesTitle">Spielregeln &amp; Merksätze</h2>
     <p><strong>So wird gespielt:</strong> Gruppe R und Gruppe L lösen abwechselnd eine Aufgabe. Bei den Kugelspielen werden richtige Kugeln grün und falsche Kugeln rot. Jede falsche Kugel kostet 5 Sekunden. Die verbleibenden Sekunden werden der aktiven Gruppe als Punkte gutgeschrieben. Der Button <strong>„Strafzeit +10 s“</strong> steht immer unter der wartenden Gruppe und erhöht den Countdown der aktiven gegnerischen Gruppe. Bei den ersten beiden Bestrafungen ertönt ein Kassengong; jede dritte Bestrafung derselben Gruppe startet automatisch ein Blitz-1×1-Zusatzspiel. Dafür wird das Hauptspiel pausiert. Es wartet abwechselnd eine 1×1-Aufgabe oder eine Allgemeinwissens-Frage aus der Erdkunde (Hauptstädte, Länder, Flüsse, Meere, Kontinente). Eine richtige Antwort innerhalb von 15 Sekunden gibt 10 Bonuspunkte.</p>
-    <h3>Endziffern und Teilbarkeit</h3>
+    <h3>Endziffernregel</h3>
     <div class="rules-list">
       <div class="rule-row"><div class="rule-divisor">: 2</div><div class="rule-text">Durch <strong>2</strong> teilbar ist eine Zahl mit der Endziffer <strong>0, 2, 4, 6 oder 8</strong>.</div></div>
       <div class="rule-row"><div class="rule-divisor">: 4</div><div class="rule-text">Durch <strong>4</strong> teilbar ist eine Zahl, wenn ihre <strong>zwei Endziffern</strong> durch 4 teilbar sind oder <strong>00</strong> lauten. Beispiel: 732 ist durch 4 teilbar, weil 32 : 4 = 8 ist.</div></div>
       <div class="rule-row"><div class="rule-divisor">: 5</div><div class="rule-text">Durch <strong>5</strong> teilbar ist eine Zahl mit der Endziffer <strong>0 oder 5</strong>.</div></div>
       <div class="rule-row"><div class="rule-divisor">: 10</div><div class="rule-text">Durch <strong>10</strong> teilbar ist eine Zahl mit der Endziffer <strong>0</strong>.</div></div>
     </div>
-    <h3>Quersummen und Primzahlen</h3>
+    <h3>Teilbarkeit und ggT (Klasse 6)</h3>
+    <div class="rules-list">
+      <div class="rule-row"><div class="rule-divisor">ggT</div><div class="rule-text">Der <strong>größte gemeinsame Teiler</strong> ist die größte Zahl, durch die beide Zahlen ohne Rest teilbar sind. Beispiel: ggT(24, 36) = <strong>12</strong>.</div></div>
+    </div>
+    <h3>Quersummenregel</h3>
     <div class="rules-list">
       <div class="rule-row"><div class="rule-divisor">QS</div><div class="rule-text">Die <strong>Quersumme</strong> ist die Summe aller Ziffern: 246 → 2 + 4 + 6 = <strong>12</strong>.</div></div>
       <div class="rule-row"><div class="rule-divisor">: 3</div><div class="rule-text">Eine Zahl ist durch <strong>3</strong> teilbar, wenn ihre Quersumme durch 3 teilbar ist.</div></div>
       <div class="rule-row"><div class="rule-divisor">: 9</div><div class="rule-text">Eine Zahl ist durch <strong>9</strong> teilbar, wenn ihre Quersumme durch 9 teilbar ist.</div></div>
+    </div>
+    <h3>Primzahl</h3>
+    <div class="rules-list">
       <div class="rule-row"><div class="rule-divisor">Prim</div><div class="rule-text"><strong>Primzahlen</strong> haben genau zwei Teiler: 1 und sich selbst. 1 ist keine Primzahl; 2 ist die einzige gerade Primzahl.</div></div>
     </div>
     <h3>Multiplizieren mit Vorzeichen</h3>
@@ -550,42 +574,80 @@ var TARGET_MAX = 125;
 // Klassen-Kategorien: Themen + erlaubte Schwierigkeitsgrade (bestimmen die Countdown-Zeit)
 var CLASS_DEFS = {
   '5': { topics: ['multiplication', 'mental', 'target'], levels: ['easy'] },
-  '6': { topics: ['digit', 'division', 'multiplication', 'target'], levels: ['easy', 'medium'] },
+  '6': { topics: ['digitSum', 'prime', 'endDigits', 'division', 'multiplication', 'target'], levels: ['easy', 'medium'] },
   '7': { topics: ['multiplication', 'target', 'signed'], levels: ['medium', 'hard'] },
-  '9': { topics: ['digit', 'division', 'multiplication', 'signed', 'target'], levels: ['medium', 'hard'] }
+  '9': { topics: ['digit', 'divisionCombined', 'multiplication', 'signed', 'target'], levels: ['medium', 'hard'] }
 };
 var TOPIC_LABELS = {
-  mixed: 'Gemischte Jagd',
   digit: 'Quersummen & Primzahlen',
-  division: 'Endziffern & Teilbarkeit',
+  digitSum: 'Quersummenregel',
+  prime: 'Primzahl',
+  endDigits: 'Endziffernregel',
+  division: 'Teilbarkeit',
+  divisionCombined: 'Endziffern & Teilbarkeit',
   multiplication: '1×1: Reihen 4–15',
   signed: 'Multiplizieren und dividieren',
   mental: 'Kopfrechnen',
   target: 'Zahlenjagd'
 };
+var currentClass = '6';
+var selectedTopicsByClass = {};
+Object.keys(CLASS_DEFS).forEach(function(cls) {
+  selectedTopicsByClass[cls] = CLASS_DEFS[cls].topics.slice();
+});
+function getSelectedTopics() { return selectedTopicsByClass[currentClass].slice(); }
+function isSingleTopic(topic) {
+  var selected = selectedTopicsByClass[currentClass];
+  return selected.length === 1 && selected[0] === topic;
+}
 function setClass(cls) {
   if (!CLASS_DEFS[cls]) return;
+  stopTimer(); stopBonusTimer(); taskSerial++;
   currentClass = cls;
+  taskTypeBag = []; divisionTopicBag = [];
   document.querySelectorAll('.class-ball').forEach(function(b) { b.classList.toggle('active', b.dataset.class === cls); });
   renderTopicBar();
-  setGameMode('mixed');
+  startSingleGame();
 }
 function renderTopicBar() {
   var bar = $('topicBar');
   if (!bar) return;
   bar.innerHTML = '';
-  ['mixed'].concat(CLASS_DEFS[currentClass].topics).forEach(function(t) {
+  var topics = CLASS_DEFS[currentClass].topics;
+  var selected = selectedTopicsByClass[currentClass];
+  topics.forEach(function(t) {
     var b = document.createElement('button');
+    var active = selected.indexOf(t) !== -1;
     b.type = 'button'; b.className = 'mode-btn'; b.dataset.mode = t;
     b.textContent = TOPIC_LABELS[t];
-    b.setAttribute('aria-pressed', currentMode === t ? 'true' : 'false');
-    if (currentMode === t) b.classList.add('active');
-    b.addEventListener('click', function() { setGameMode(t); });
+    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    b.setAttribute('aria-label', TOPIC_LABELS[t] + (active ? ' – ausgewählt, zum Herausnehmen klicken' : ' – nicht ausgewählt, zum Hinzufügen klicken'));
+    if (active) b.classList.add('active');
+    b.addEventListener('click', function() { toggleTopic(t); });
     bar.appendChild(b);
   });
+  for (var i = topics.length; i < 15; i++) {
+    var empty = document.createElement('span');
+    empty.className = 'topic-empty';
+    empty.setAttribute('aria-hidden', 'true');
+    bar.appendChild(empty);
+  }
 }
-var currentClass = '6';
-var currentMode = 'mixed';
+function toggleTopic(topic) {
+  var available = CLASS_DEFS[currentClass].topics;
+  var selected = selectedTopicsByClass[currentClass];
+  var index = selected.indexOf(topic);
+  if (available.indexOf(topic) === -1) return;
+  if (index !== -1 && selected.length === 1) {
+    setMsg('Mindestens ein Thema muss ausgewählt bleiben.', 'info');
+    return;
+  }
+  if (index === -1) selected.push(topic); else selected.splice(index, 1);
+  stopTimer(); stopBonusTimer(); taskSerial++;
+  taskTypeBag = []; divisionTopicBag = [];
+  renderTopicBar();
+  startSingleGame();
+}
 var difficulty = 'easy';
 var timeLeft = 30;
 var timerInt = null;
@@ -595,6 +657,10 @@ var evaluated = false;
 var numbers = [];
 var taskType = 'digitSum';
 var taskTypeBag = [];
+var divisionTopicBag = [];
+var gcdA = 24;
+var gcdB = 36;
+var previousGcdPair = '';
 var targetDivisor = 3;
 var previousDivisor = 0;
 var factorA = 0;
@@ -1000,7 +1066,7 @@ function requeueMultiplication() {
 }
 function updateTrainingProgress() {
   var el=$('trainingProgress');
-  var show=currentMode==='multiplication';
+  var show=isSingleTopic('multiplication');
   el.classList.toggle('show',show);
   if (show) {
     var seen=Object.keys(multiplicationSeen).length;
@@ -1013,7 +1079,7 @@ function randomNumber(min,max) { return rnd(min,max); }
 function isCorrectNumber(n) {
   if (taskType==='prime') return isPrime(n);
   if (taskType==='multiplication') return n===product;
-  if (taskType==='signedMultiply'||taskType==='signedDivide'||taskType==='mental') return n===product;
+  if (taskType==='signedMultiply'||taskType==='signedDivide'||taskType==='mental'||taskType==='gcd') return n===product;
   if (taskType==='division') return isDivisible(n,targetDivisor);
   return isDivisible(digitSum(n),targetDivisor);
 }
@@ -1076,10 +1142,10 @@ function makeDivisionCandidate(divisor,min,max,mustMatch,used) {
   }
   return min;
 }
-function generateDivisionTask() {
+function generateDivisionTask(endDigitsOnly) {
   taskType='division';
   var d=DIFF[difficulty];
-  var pool=d.divisors.slice();
+  var pool=endDigitsOnly ? (difficulty==='easy' ? [2,5,10] : [2,4,5,10]) : d.divisors.slice();
   if (pool.length>1 && previousDivisor) {
     var filtered=pool.filter(function(x){return x!==previousDivisor;});
     if (filtered.length && Math.random()<.72) pool=filtered;
@@ -1091,6 +1157,41 @@ function generateDivisionTask() {
   while (arr.length<5) arr.push(makeDivisionCandidate(targetDivisor,d.divMin,d.divMax,false,arr));
   numbers=shuffle(arr);
   correctNumbers=numbers.filter(function(n){return isCorrectNumber(n);});
+}
+function greatestCommonDivisor(a,b) {
+  a=Math.abs(a); b=Math.abs(b);
+  while (b) { var rest=a%b; a=b; b=rest; }
+  return a;
+}
+function generateGcdTask() {
+  taskType='gcd';
+  var pools={
+    easy: [[12,18],[24,36],[8,12],[20,30],[16,24],[14,21],[18,27],[10,15],[22,33],[9,12]],
+    medium: [[36,48],[42,56],[54,72],[32,48],[45,60],[28,42],[64,80],[66,88],[39,52],[50,75]],
+    hard: [[72,120],[84,126],[96,144],[78,104],[90,135],[68,102],[92,138],[76,114],[98,112],[81,108]]
+  };
+  var pool=(pools[difficulty]||pools.easy).filter(function(pair){return pair.join('x')!==previousGcdPair;});
+  if (!pool.length) pool=pools[difficulty]||pools.easy;
+  var chosen=pool[rnd(0,pool.length-1)];
+  gcdA=chosen[0]; gcdB=chosen[1]; previousGcdPair=chosen.join('x');
+  product=greatestCommonDivisor(gcdA,gcdB);
+  var arr=[product];
+  var candidates=shuffle([product-1,product+1,product-2,product+2,product*2,Math.max(1,Math.floor(product/2)),product+3,product-3,gcdA,gcdB]);
+  for (var i=0;i<candidates.length && arr.length<5;i++) {
+    var value=candidates[i];
+    if (value>0 && value!==product && arr.indexOf(value)===-1) arr.push(value);
+  }
+  while (arr.length<5) {
+    var fallback=product+arr.length+3;
+    if (arr.indexOf(fallback)===-1) arr.push(fallback);
+  }
+  numbers=shuffle(arr);
+  correctNumbers=[product];
+}
+function generateDivisibilityTopicTask() {
+  if (!divisionTopicBag.length) divisionTopicBag=shuffle(['division','gcd']);
+  if (divisionTopicBag.pop()==='gcd') generateGcdTask();
+  else generateDivisionTask(false);
 }
 function generateMultiplicationTask(focused) {
   taskType='multiplication';
@@ -1195,38 +1296,30 @@ function generateTargetTask() {
 }
 
 function refillTaskBag() {
-  if (currentMode==='digit') taskTypeBag=shuffle(['digitSum','prime']);
-  else if (currentMode==='division') taskTypeBag=shuffle(['division','division','multiplication']);
-  else if (currentMode==='multiplication') taskTypeBag=['multiplication'];
-  else if (currentMode==='mental') taskTypeBag=['mental'];
-  else {
-    // Gemischte Jagd: alle Themen der Klasse zu gleichen Teilen, zufällige Reihenfolge
-    var bag=CLASS_DEFS[currentClass].topics.slice();
-    if (!bag.length) bag=['multiplication'];
-    taskTypeBag=shuffle(bag);
-  }
+  var bag=getSelectedTopics();
+  if (!bag.length) bag=[CLASS_DEFS[currentClass].topics[0]];
+  taskTypeBag=shuffle(bag);
 }
 function generateTask() {
-  if (currentMode==='mixed') difficulty=['easy','medium','hard'][rnd(0,2)];
-  else if (currentMode!=='signed') {
+  var chosenTopics=getSelectedTopics();
+  if (chosenTopics.length>1) difficulty=['easy','medium','hard'][rnd(0,2)];
+  else if (chosenTopics[0]!=='signed') {
     var classLevels=CLASS_DEFS[currentClass].levels;
     difficulty=classLevels[rnd(0,classLevels.length-1)];
   }
-  if (currentMode==='target') generateTargetTask();
-  else if (currentMode==='signed') generateSignedTask();
-  else {
-    if (!taskTypeBag.length) refillTaskBag();
-    var nextType=taskTypeBag.pop();
-    if (nextType==='prime') generatePrimeTask();
-    else if (nextType==='digitSum') generateDigitSumTask();
-    else if (nextType==='digit') { if (Math.random()<0.5) generatePrimeTask(); else generateDigitSumTask(); }
-    else if (nextType==='division') generateDivisionTask();
-    else if (nextType==='multiplication') generateMultiplicationTask(currentMode==='multiplication');
-    else if (nextType==='signed'||nextType==='signedMultiply'||nextType==='signedDivide') generateSignedTask();
-    else if (nextType==='mental') generateMentalTask();
-    else if (nextType==='target') generateTargetTask();
-    else generateDigitSumTask();
-  }
+  if (!taskTypeBag.length) refillTaskBag();
+  var nextType=taskTypeBag.pop();
+  if (nextType==='prime') generatePrimeTask();
+  else if (nextType==='digitSum') generateDigitSumTask();
+  else if (nextType==='digit') { if (Math.random()<0.5) generatePrimeTask(); else generateDigitSumTask(); }
+  else if (nextType==='endDigits') generateDivisionTask(true);
+  else if (nextType==='divisionCombined') generateDivisionTask(false);
+  else if (nextType==='division') generateDivisibilityTopicTask();
+  else if (nextType==='multiplication') generateMultiplicationTask(isSingleTopic('multiplication'));
+  else if (nextType==='signed'||nextType==='signedMultiply'||nextType==='signedDivide') generateSignedTask();
+  else if (nextType==='mental') generateMentalTask();
+  else if (nextType==='target') generateTargetTask();
+  else generateDigitSumTask();
   selected=[];
   hintShown=false;
   solutionRevealed=false;
@@ -1241,7 +1334,7 @@ function numberMarkup(n) {
   return (first ? '<span class="digit">'+first+'</span>' : '')+'<span class="digit end">'+end+'</span>';
 }
 function evaluationText(n,good) {
-  if (taskType==='signedMultiply'||taskType==='signedDivide'||taskType==='mental') return good ? 'richtiges Ergebnis' : 'falsches Ergebnis';
+  if (taskType==='signedMultiply'||taskType==='signedDivide'||taskType==='mental'||taskType==='gcd') return good ? 'richtiges Ergebnis' : 'falsches Ergebnis';
   if (taskType==='prime') return good ? 'Primzahl' : 'keine Primzahl';
   if (taskType==='multiplication') return good ? 'richtiges Ergebnis' : 'falsches Ergebnis';
   if (taskType==='division') return good ? 'durch '+targetDivisor+' teilbar' : 'nicht durch '+targetDivisor+' teilbar';
@@ -1322,6 +1415,7 @@ function showTaskHint() {
     else text='Tipp: Denke an die '+factorA+'er-Reihe oder tausche die beiden Faktoren.';
   } else if (taskType==='signedMultiply'||taskType==='signedDivide') text='Tipp: Erst die Klammern, dann Punkt vor Strich! Gleiche Vorzeichen ergeben +, verschiedene Vorzeichen ergeben \u2212.';
   else if (taskType==='mental') text=mentalSub==='wall' ? 'Tipp: Erst die beiden unteren Produkte bilden, dann diese multiplizieren.' : mentalSub==='smart' ? 'Tipp: Runde geschickt! Z. B. 19 \u00b7 13 = 20 \u00b7 13 \u2212 13.' : mentalSub==='miss' ? 'Tipp: Denke an die Umkehraufgabe!' : 'Tipp: Zerlege geschickt, z. B. 8 \u00b7 7 = 8 \u00b7 5 + 8 \u00b7 2.';
+  else if (taskType==='gcd') text='Tipp: Suche die größte Zahl, durch die '+gcdA+' und '+gcdB+' jeweils ohne Rest teilbar sind.';
   else if (taskType==='prime') text='Tipp: Eine Primzahl hat genau zwei Teiler: 1 und sich selbst. 1 ist keine Primzahl.';
   else if (taskType==='division') text=targetDivisor===4 ? 'Tipp: Achte auf die zwei gelb markierten Endziffern.' : 'Tipp: Achte auf die gelb markierte Endziffer.';
   else text='Tipp: Addiere alle Ziffern. Prüfe dann, ob diese Quersumme durch '+targetDivisor+' teilbar ist.';
@@ -1526,27 +1620,19 @@ function closeExtraGame() {
   $('penalty'+otherGroup(extraGameGroup)).focus();
 }
 function updateModeUI() {
+  var selectedTopics=selectedTopicsByClass[currentClass];
   document.querySelectorAll('.mode-btn').forEach(function(btn){
-    var active=btn.dataset.mode===currentMode;
+    var active=selectedTopics.indexOf(btn.dataset.mode)!==-1;
     btn.classList.toggle('active',active);
     btn.setAttribute('aria-pressed',active ? 'true' : 'false');
   });
-  var targetLike=currentMode==='target'||taskType==='target';
+  var targetLike=taskType==='target';
   $('targetTools').classList.toggle('show',targetLike);
   if (!targetLike) {
     $('judgeControls').classList.remove('show');
     $('bonusTimer').classList.remove('show');
   }
   updateTrainingProgress();
-}
-function setGameMode(mode) {
-  if (['mixed','digit','division','multiplication','signed','mental','target'].indexOf(mode)===-1) return;
-  stopTimer(); stopBonusTimer(); taskSerial++;
-  currentMode=mode; taskTypeBag=[];
-  resetRoundSummary();
-  hideSolutionExpression();
-  updateModeUI();
-  startSingleGame();
 }
 
 // Timer und Auswertung
@@ -1680,7 +1766,7 @@ function revealSolution() {
 // Einzelaufgaben und Spielwechsel
 function getTaskTime() {
   if (taskType==='target') return TARGET_DIFF[difficulty].time;
-  if (taskType==='multiplication' && currentMode==='multiplication') return 35;
+  if (taskType==='multiplication' && isSingleTopic('multiplication')) return 35;
   return DIFF[difficulty].time;
 }
 function newTask() {
@@ -1711,6 +1797,10 @@ function newTask() {
     $('targetLabel').textContent='Wähle alle Zahlen, die teilbar sind …';
     setTargetDisplay('durch ?');
     $('targetSub').textContent='Klicke alle passenden Zahlenkugeln an. Falsch = −5 Sekunden.';
+  } else if (taskType==='gcd') {
+    $('targetLabel').textContent='Wähle den größten gemeinsamen Teiler …';
+    setTargetDisplay('ggT(?, ?)');
+    $('targetSub').textContent='Wähle die richtige Ergebniskugel. Falsch = −5 Sekunden.';
   } else if (taskType==='multiplication') {
     $('targetLabel').textContent='Berechne das Ergebnis …';
     setTargetDisplay('? × ?');
@@ -1738,6 +1828,7 @@ function newTask() {
   setTimeout(function(){
     if (serial!==taskSerial || evaluated) return;
     if (taskType==='digitSum' || taskType==='division') setTargetDisplay('durch '+targetDivisor);
+    else if (taskType==='gcd') setTargetDisplay('ggT('+gcdA+', '+gcdB+')');
     else if (taskType==='multiplication') setTargetDisplay(factorA+' × '+factorB);
     else if (taskType==='target') setTargetDisplay(targetValue,true);
     gameActive=true; renderBalls(); updateControls(); updateTimer();
@@ -1864,9 +1955,9 @@ document.addEventListener('pointerdown',initAudio,{once:true});
 // Test-Schnittstelle für die technische Prüfung
 window.__gameProbe=function(){
   return {
-    currentClass:currentClass,currentMode:currentMode,difficulty:difficulty,timeLeft:timeLeft,
+    currentClass:currentClass,selectedTopics:getSelectedTopics(),difficulty:difficulty,timeLeft:timeLeft,
     gameActive:gameActive,paused:paused,evaluated:evaluated,taskType:taskType,numbers:numbers.slice(),
-    targetDivisor:targetDivisor,factorA:factorA,factorB:factorB,product:product,
+    targetDivisor:targetDivisor,factorA:factorA,factorB:factorB,product:product,gcdA:gcdA,gcdB:gcdB,
     correctNumbers:correctNumbers.slice(),selected:selected.slice(),targetValue:targetValue,
     solutionNumbers:solutionNumbers.slice(),solutionIndices:solutionIndices.slice(),solutionExpression:targetSolutionExpression,
     solutionRevealed:solutionRevealed,bonusActive:bonusActive,bonusTimeLeft:bonusTimeLeft,
