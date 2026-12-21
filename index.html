@@ -123,13 +123,23 @@ button:disabled { cursor: not-allowed; }
 .timer.danger { color: #ff6b7a; background: rgba(255,77,94,.12); border-color: rgba(255,77,94,.5); animation: timerPulse .55s ease-in-out infinite alternate; }
 .timer.stopped { color: var(--green); animation: none; }
 @keyframes timerPulse { from { transform: scale(1); } to { transform: scale(1.045); } }
-.target-center { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 300px; }
+.target-center { display: grid; grid-template-columns: 15% 65% 20%; gap: 8px 14px; align-items: center; width: 100%; min-width: 0; text-align: center; }
+.target-sub, .training-progress { grid-column: 1 / -1; justify-self: center; }
+.timer-cell { display: flex; justify-content: center; min-width: 0; }
+.timer-cell .timer { min-width: 0; max-width: 100%; font-size: clamp(2.25rem, 3.94vw, 4.2rem); padding: 8px 14px; letter-spacing: 1.5px; }
+.target-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.target-mid .target-label { margin-bottom: 0; }
+.solution-cell { display: flex; flex-direction: column; gap: 8px; align-items: stretch; justify-content: center; min-width: 0; }
 .target-label { font-size: 1.69rem; line-height: 1.25; color: #c3d0e6; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
 .target-label.question-large { font-size: 2.12rem; }
 .target-num { background: linear-gradient(180deg,#ffe89a,#ffd166 38%,#f59e0b); color: #3a2200; font-family: 'Fredoka', sans-serif; font-size: clamp(1.875rem,3.525vw,3.375rem); font-weight: 700; padding: 8px 26px; border-radius: 60px; border: 3px solid #ffedb8; box-shadow: 0 7px 0 #b45309, 0 15px 27px rgba(0,0,0,.5), 0 0 38px rgba(255,209,102,.35); line-height: 1.05; min-width: 184px; }
 .target-num.number-only { display: flex; align-items: center; justify-content: center; width: 184px; min-width: 184px; }
 .target-num.number-only .target-value-text { display: block; white-space: nowrap; font-size: 2em; line-height: .525; }
 .target-sub { margin-top: 12px; font-size: 1.05rem; font-weight: 800; color: #d7e4f8; }
+.solution-step { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 3px 10px; border-radius: 12px; background: rgba(96,165,250,.08); border: 1px solid rgba(96,165,250,.4); animation: panelIn .22s ease-out; }
+.mini-ball { display: inline-flex; align-items: center; justify-content: center; min-width: 51px; height: 51px; padding: 0 7px; border-radius: 50%; font-family: 'Fredoka',sans-serif; font-weight: 700; font-size: 1.45rem; color: #fff; background: radial-gradient(circle at 30% 25%,#6fa8ff,#3a7bd5 60%,#1e4d99); border: 2px solid rgba(255,255,255,.5); box-shadow: 0 3px 10px rgba(0,0,0,.45); }
+.solution-op { font-weight: 900; color: #c9dcff; font-size: 1.35rem; }
+.solution-result { font-family: 'Fredoka',sans-serif; font-weight: 700; font-size: 1.7rem; color: #ff6b7a; text-shadow: 0 0 14px rgba(255,90,110,.55); }
 .top-right { display: flex; flex-direction: column; gap: 9px; align-items: stretch; justify-self: end; min-width: 235px; }
 .btn { min-height: 48px; font-family: 'Nunito', sans-serif; background: linear-gradient(180deg,#4b5f7e,#33415c); color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 20px; padding: 11px 17px; font-size: .96rem; font-weight: 900; box-shadow: 0 5px 0 #1c2436, 0 9px 18px rgba(0,0,0,.4); transition: transform .14s, filter .14s; letter-spacing: .25px; }
 .btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
@@ -146,6 +156,12 @@ button:disabled { cursor: not-allowed; }
 .utility-row { display: flex; gap: 7px; }
 .small-btn { flex: 1; padding: 7px 10px; font-size: .8rem; }
 .basket-zone { position: relative; margin: 18px auto 12px; max-width: 960px; }
+.basket-credit { max-width: 960px; margin: 8px auto 0; text-align: right; font-size: 11.2px; font-weight: 600; color: #8994a8; letter-spacing: .3px; }
+.basket-credit .c-copy { color: #c2410c; }
+.basket-credit .c-m { color: #ef4444; }
+.basket-credit .c-s { color: #3b82f6; }
+.basket-credit .c-l { color: #22c55e; }
+.basket-credit .c-v { color: #ffffff; }
 .basket { position: relative; width: 100%; min-height: 190px; background: linear-gradient(180deg,#b07a42,#8b5a2b 18%,#6b4218 62%,#45290e); border: 5px solid #2d1a05; border-radius: 22px 22px 42px 42px; box-shadow: inset 0 -18px 30px rgba(0,0,0,.55), inset 0 8px 18px rgba(255,255,255,.1), 0 16px 36px rgba(0,0,0,.65); padding: 38px 22px 20px; }
 .basket::before { content: ''; position: absolute; top: 0; left: -1%; width: 102%; height: 27px; background: linear-gradient(180deg,#d19a52,#7a4f22); border-radius: 15px; box-shadow: inset 0 3px 6px rgba(255,255,255,.35), 0 3px 8px rgba(0,0,0,.35); z-index: 1; }
 .ball-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; align-items: center; }
@@ -183,12 +199,12 @@ button:disabled { cursor: not-allowed; }
 .detail.good { color: #a7f3d0; }
 .detail.bad { color: #fecdd3; }
 .keyboard-hint { text-align: center; color: var(--text-dim); font-size: .78rem; margin-top: 10px; }
-#confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+#confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
 .overlay { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(4,8,20,.8); backdrop-filter: blur(9px); }
 .overlay.show { display: flex; }
-.modal { width: min(620px,100%); max-height: calc(100dvh - 36px); overflow-y: auto; background: linear-gradient(155deg,#1c2949,#10182f); border: 1px solid rgba(168,185,255,.35); border-radius: 28px; padding: 28px; box-shadow: 0 30px 90px rgba(0,0,0,.7); animation: panelIn .22s ease-out; }
+.modal { width: min(775px,100%); max-height: calc(100dvh - 36px); overflow-y: auto; background: linear-gradient(155deg,#1c2949,#10182f); border: 1px solid rgba(168,185,255,.35); border-radius: 28px; padding: 28px; box-shadow: 0 30px 90px rgba(0,0,0,.7); animation: panelIn .22s ease-out; }
 .modal h2 { font-family: 'Fredoka',sans-serif; font-size: 2rem; margin: 0 0 8px; color: #fff; }
-#introTitle { font-family: 'Nunito',sans-serif; font-size: 22px; font-weight: 600; color: #8994a8; text-align: left; }
+#introTitle { font-family: 'Nunito',sans-serif; font-size: 14.3px; font-weight: 600; color: #8994a8; text-align: left; }
 .modal p { color: #d0dcf0; line-height: 1.55; margin: 8px 0; }
 .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
 .modal-actions.single { grid-template-columns: 1fr; }
@@ -199,9 +215,9 @@ button:disabled { cursor: not-allowed; }
 .rule-text { color: #edf3ff; line-height: 1.4; }
 .intro-points { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin: 18px 0; }
 .intro-point { text-align: center; padding: 11px 8px; border-radius: 13px; background: rgba(255,255,255,.055); color: #dbe7f8; font-size: .88rem; }
-.intro-point strong { display: block; color: #fff; font-size: 1.05rem; margin-bottom: 3px; }
+.intro-point strong { display: block; color: #fff; font-size: 1.31rem; margin-bottom: 3px; }
 .name-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
-.name-field { display: grid; gap: 6px; color: #edf3ff; font-size: .9rem; font-weight: 800; }
+.name-field { display: grid; gap: 6px; color: #edf3ff; font-size: 1.13rem; font-weight: 800; }
 .name-field input { width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 2px solid #ff5a6e; background: rgba(255,255,255,.08); color: #fff; font: 700 1rem 'Nunito',sans-serif; animation: nameInputBlink 1.6s ease-in-out infinite; }
 @keyframes nameInputBlink {
   0%, 100% { border-color: #ff5a6e; box-shadow: 0 0 0 rgba(255,90,110,0); }
@@ -318,8 +334,6 @@ button:disabled { cursor: not-allowed; }
 .judge-row .btn { flex: 1; min-width: 0; padding-left: 10px; padding-right: 10px; }
 .btn.correct-icon { background: linear-gradient(180deg,#34d399,#059669); box-shadow: 0 5px 0 #065f46; }
 .btn.wrong-icon { background: linear-gradient(180deg,#fb7185,#e11d48); box-shadow: 0 5px 0 #9f1239; }
-.solution-expression { display: none; max-width: 940px; margin: 12px auto 0; position: relative; z-index: 4; padding: 11px 16px; border-radius: 16px; background: rgba(46,229,157,.1); border: 1px solid rgba(46,229,157,.48); color: #b8f8dd; text-align: center; font-size: 1.2rem; font-weight: 900; overflow-wrap: anywhere; }
-.solution-expression.show { display: block; animation: panelIn .22s ease-out; transform: translateY(28px); }
 .bonus-timer { display: none; position: absolute; top: -22px; right: -22px; z-index: 5; }
 .bonus-timer.show { display: block; margin: 0; }
 .bonus-timer strong { display: grid; place-items: center; min-width: 53px; min-height: 53px; border-radius: 50%; background: #be123c; border: 2px solid #ffb3bd; font-family: 'Fredoka',sans-serif; font-size: 1.7rem; box-shadow: 0 0 18px rgba(255,32,32,.8); }
@@ -338,13 +352,18 @@ button:disabled { cursor: not-allowed; }
   .topic-grid { grid-template-rows: repeat(3,minmax(29px,auto)); }
   .topic-grid .mode-btn { min-height: 29px; font-size: .68rem; padding: 3px 3px; }
   .topic-empty { min-height: 29px; }
+  .target-center { grid-template-columns: 1fr; gap: 10px; }
+  .timer-cell .timer { font-size: 3rem; padding: 6px 14px; }
+  .solution-step { padding: 3px 8px; gap: 6px; }
+  .mini-ball { min-width: 40px; height: 40px; font-size: 1.15rem; }
+  .solution-op { font-size: 1.05rem; }
+  .solution-result { font-size: 1.3rem; }
   .target-tools { width: 100%; }
   .target-tools.target-pill-wrap { position: static; margin-top: 10px; }
   .target-tools.target-pill-wrap .btn { position: static; transform: none; margin: 0; }
   .target-tools.target-pill-wrap.show { display: flex; gap: 8px; justify-content: center; }
   .ball-grid.six { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .rule-row, .rule-row.wide { grid-template-columns: 70px 1fr; gap: 8px; }
-  .solution-expression { font-size: 1rem; }
 }
 
 
@@ -353,24 +372,48 @@ button:disabled { cursor: not-allowed; }
 .flying-penalty { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; white-space: nowrap; color: #fff7c2; background: linear-gradient(180deg,#f43f5e,#be123c); border: 2px solid #fecdd3; border-radius: 999px; padding: 7px 14px; box-shadow: 0 0 22px rgba(255,209,102,.75),0 8px 24px rgba(0,0,0,.45); font-family: 'Fredoka',sans-serif; font-size: 1.55rem; font-weight: 700; line-height: 1; }
 .timer.time-added { animation: timerAdded .38s ease-out; }
 @keyframes timerAdded { 0% { box-shadow: 0 0 0 rgba(255,209,102,0); } 45% { box-shadow: 0 0 34px rgba(255,209,102,.95); border-color: #ffd166; } 100% { box-shadow: 0 0 0 rgba(255,209,102,0); } }
-.extra-game-modal { width: min(650px,100%); text-align: center; border-color: rgba(255,209,102,.65); }
+.extra-game-modal { width: min(650px,100%); text-align: center; border-color: rgba(255,209,102,.65); position: relative; overflow: visible; }
+.extra-points-clip { position: absolute; top: -22px; left: -22px; z-index: 6; display: inline-flex; align-items: center; gap: 7px; padding: 16px 26px 16px 56px; font-weight: 700; font-size: 2.3rem; color: #3a2200; background: linear-gradient(180deg,#ffe89a,#ffd166 45%,#f59e0b); border: 3px solid #fff3c4; border-radius: 999px; box-shadow: 0 0 24px rgba(255,209,102,.8), 0 10px 22px rgba(0,0,0,.5); transform: rotate(-9deg); animation: clipWiggle 3.2s ease-in-out infinite; }
+.extra-points-clip::before { content: ''; position: absolute; left: 13px; top: 50%; width: 20px; height: 44px; border: 4px solid #b45309; border-radius: 14px; transform: translateY(-50%); background: transparent; }
+.extra-points-clip::after { content: ''; position: absolute; left: 20px; top: 50%; width: 6px; height: 26px; border-radius: 5px; transform: translateY(-50%); background: #b45309; }
+.extra-points-clip.correct { color: #065f46; background: linear-gradient(180deg,#d1fae5,#34d399); border-color: #a7f3d0; box-shadow: 0 0 30px rgba(52,211,153,.9), 0 10px 22px rgba(0,0,0,.5); animation: clipCorrectPop 1s ease-out; }
+.extra-points-clip.wrong { color: #7f1d1d; background: linear-gradient(180deg,#fee2e2,#f87171); border-color: #fecaca; box-shadow: 0 0 24px rgba(248,113,113,.8), 0 10px 22px rgba(0,0,0,.5); animation: clipWrongShrink .6s ease-out forwards; }
+@keyframes clipWiggle { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(-5deg) translateY(-2px); } }
+@keyframes clipCorrectPop { 0% { transform: rotate(-9deg) scale(1); } 25% { transform: rotate(-9deg) scale(2); } 75% { transform: rotate(-9deg) scale(2); } 100% { transform: rotate(-9deg) scale(1); } }
+@keyframes clipWrongShrink { from { transform: rotate(-9deg) scale(1); } to { transform: rotate(-9deg) scale(.5); } }
 .extra-game-modal .modal-close { margin-top: -12px; margin-right: -12px; }
 .extra-game-kicker { color: #ffd166; font-size: .78rem; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; }
 .extra-game-question.gk { font-size: clamp(1.95rem, 6vw, 3.15rem); }
-.extra-game-question { margin: 18px auto 10px; color: #3a2200; background: linear-gradient(180deg,#ffe89a,#ffd166 45%,#f59e0b); border: 3px solid #ffedb8; border-radius: 24px; padding: 12px 20px; max-width: 360px; font-family: 'Fredoka',sans-serif; font-size: clamp(2.6rem,8vw,4.2rem); font-weight: 700; line-height: 1.1; }
-.extra-game-timer { color: #fff; font-family: 'Fredoka',sans-serif; font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.extra-game-question { margin: 24px auto 12px; color: #3a2200; background: linear-gradient(180deg,#ffe89a,#ffd166 45%,#f59e0b); border: 3px solid #ffedb8; border-radius: 24px; padding: 14px 22px; max-width: min(420px,100%); font-family: 'Fredoka',sans-serif; font-size: clamp(2.2rem,7vw,3.8rem); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.extra-game-timer { color: #fff; font-family: 'Fredoka',sans-serif; font-size: 6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .extra-game-timer.danger { color: #ff9aa8; }
 .extra-game-answers { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 20px 0 12px; }
 .extra-answer { min-width: 0; min-height: 70px; border-radius: 18px; border: 2px solid #93c5fd; background: linear-gradient(180deg,#60a5fa,#2563eb); color: #fff; font-family: 'Fredoka',sans-serif; font-size: 1.8rem; font-weight: 700; transition: transform .15s,filter .15s; }
 .extra-answer:hover:not(:disabled) { transform: translateY(-3px); filter: brightness(1.12); }
-.extra-answer.correct { background: linear-gradient(180deg,#34d399,#059669); border-color: #a7f3d0; }
-.extra-answer.incorrect { background: linear-gradient(180deg,#fb7185,#e11d48); border-color: #fecdd3; }
+.extra-answer.correct { background: linear-gradient(180deg,#34d399,#059669); border-color: #a7f3d0; box-shadow: 0 0 24px rgba(52,211,153,.85); animation: extraAnswerFlash .5s ease-out; }
+.extra-answer.incorrect { background: linear-gradient(180deg,#fb7185,#e11d48); border-color: #fecdd3; box-shadow: 0 0 24px rgba(251,113,133,.85); animation: extraAnswerShake .5s ease-out; }
+@keyframes extraAnswerFlash {
+  0% { transform: scale(1); filter: brightness(1); }
+  40% { transform: scale(1.12); filter: brightness(1.35); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+@keyframes extraAnswerShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
 .extra-answer:disabled { cursor: default; }
 .extra-game-msg { min-height: 2.6rem; font-weight: 800; }
 @media (max-width: 680px) {
   .penalty-history { font-size: .66rem; }
+  .extra-game-timer { font-size: 3.4rem; }
   .extra-game-answers { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .extra-game-modal .modal-close { margin-top: -8px; margin-right: -6px; }
+  .extra-points-clip { top: -12px; left: 2px; font-size: 1.5rem; padding: 10px 16px 10px 38px; transform: rotate(-5deg); }
+  .extra-points-clip::before { left: 8px; height: 28px; width: 14px; border-width: 3px; }
+  .extra-points-clip::after { left: 13px; height: 16px; width: 4px; }
 }
 
 /* Mobile Kopfzeile bewusst nach den Desktop-Regeln überschreiben */
@@ -394,11 +437,9 @@ button:disabled { cursor: not-allowed; }
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 <main class="container" aria-label="MatheSpielerischLernen">
-  <div class="game-title"><h1>© MatheSpielerischLernen · Dipl.-Ing HARBI · V12</h1></div>
   <nav class="mode-bar topic-bar topic-grid" id="topicBar" aria-label="Themen auswählen – Mehrfachauswahl möglich"></nav>
   <section class="header-row">
     <div class="header-left">
-      <div class="timer" id="timer" aria-label="Restzeit">00:30</div>
       <div class="main-controls">
         <button type="button" class="btn primary" id="newBtn" onclick="startSingleGame()">NÄCHSTE AUFGABE</button>
         <button type="button" class="btn round" id="roundBtn" onclick="toggleRound()">EINE RUNDE SPIELEN</button>
@@ -432,20 +473,26 @@ button:disabled { cursor: not-allowed; }
   </section>
   <section class="game-area">
     <div class="target-center">
-      <div class="target-label" id="targetLabel">Wähle alle passenden Zahlen …</div>
-      <div class="target-pill-line">
-        <div class="target-pill-pos">
-          <div class="target-num" id="target">?</div>
-          <div class="target-tools target-pill-wrap" id="targetTools">
-            <button type="button" class="btn success" id="solutionBtn" onclick="foundSolution()">LÖSUNG GEFUNDEN</button>
+      <div class="timer-cell">
+        <div class="timer" id="timer" aria-label="Restzeit">00:30</div>
+      </div>
+      <div class="target-mid">
+        <div class="target-label" id="targetLabel">Wähle alle passenden Zahlen …</div>
+        <div class="target-pill-line">
+          <div class="target-pill-pos">
+            <div class="target-num" id="target">?</div>
+            <div class="target-tools target-pill-wrap" id="targetTools">
+              <button type="button" class="btn success" id="solutionBtn" onclick="foundSolution()">LÖSUNG GEFUNDEN</button>
+            </div>
+            <div class="bonus-timer" id="bonusTimer"><strong id="bonusTimeValue">11</strong></div>
           </div>
-          <div class="bonus-timer" id="bonusTimer"><strong id="bonusTimeValue">11</strong></div>
-        </div>
-        <div class="judge-row" id="judgeControls">
-          <button type="button" class="btn correct-icon" id="correctBtn" onclick="answerCorrect()">✓ Richtig</button>
-          <button type="button" class="btn wrong-icon" id="wrongBtn" onclick="answerWrong()">✗ Falsch</button>
+          <div class="judge-row" id="judgeControls">
+            <button type="button" class="btn correct-icon" id="correctBtn" onclick="answerCorrect()">✓ Richtig</button>
+            <button type="button" class="btn wrong-icon" id="wrongBtn" onclick="answerWrong()">✗ Falsch</button>
+          </div>
         </div>
       </div>
+      <div class="solution-cell" id="solutionCell" aria-live="polite"></div>
       <div class="target-sub" id="targetSub" style="display:none"></div>
       <div class="training-progress" id="trainingProgress" aria-live="polite"></div>
     </div>
@@ -454,27 +501,25 @@ button:disabled { cursor: not-allowed; }
     </div>
   </section>
   <div class="msg" id="msg" role="status" aria-live="polite">Wähle ein oder mehrere Themen.</div>
-  <div class="solution-expression" id="solutionExpression" role="status" aria-live="polite"></div>
   <section class="basket-zone" aria-label="Zahlenauswahl">
     <div class="basket"><div class="ball-grid" id="ballGrid"></div></div>
   </section>
+  <div class="basket-credit"><span class="c-copy">©</span> <span class="c-m">M</span>athe<span class="c-s">S</span>pielerisch<span class="c-l">L</span>ernen · Dipl.-Ing HARBI · <span class="c-v">V21122003</span></div>
 </main>
 
 <div class="overlay show" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="modal">
-    <h2 id="introTitle">© MatheSpielerischLernen · Dipl.-Ing HARBI · V12</h2>
-    <p><strong>Gruppe R und Gruppe L spielen abwechselnd.</strong> Wählt zuerst oben eure Klasse – die großen roten Kugeln (5, 6, 7 oder 9). Alle Themen sind zunächst ausgewählt und ihre Rahmen blinken dezent rot. Per Mausklick oder Fingertipp könnt ihr einzelne Themen herausnehmen oder wieder hinzufügen. Die Aufgaben aller ausgewählten Themen kommen zufällig abwechselnd ins Spiel. Schwierigkeit und Countdown passen sich automatisch an.</p>
-    <div class="mode-help"><strong>1×1-Fokus:</strong> Der Trainer enthält alle 180 Aufgaben der Reihen 4 bis 15 mit dem zweiten Faktor 1 bis 15. Fehler werden automatisch später wiederholt.</div>
+    <h2 id="introTitle" class="basket-credit" style="max-width:none;margin:0 0 10px;text-align:left;"><span class="c-copy">©</span> <span class="c-m">M</span>athe<span class="c-s">S</span>pielerisch<span class="c-l">L</span>ernen · Dipl.-Ing HARBI · <span class="c-v">V21122003</span></h2>
+    <p style="margin-top:1.6em">🎮 Gruppe R und Gruppe L spielen abwechselnd!<br>🏫 Wählt zuerst oben eure Klasse aus und gebt euren Spielgruppen einen Namen.<br>🎲 Die Aufgaben aus allen ausgewählten Themen werden zufällig und abwechselnd gestellt.<br>📈 Die Schwierigkeit und der Countdown passen sich automatisch an die jeweilige Aufgabe an.<br>⏱️ Die verfügbare Zeit wird passend zur Aufgabe festgelegt.<br>⚠️ Läuft die Zeit ab, ohne dass die Aufgabe gelöst wurde, gibt es 0 Punkte.</p>
     <div class="name-fields">
       <label class="name-field" for="groupNameInputR">Name für Gruppe R<input id="groupNameInputR" type="text" placeholder="Name eingeben" maxlength="16" autocomplete="off"></label>
       <label class="name-field" for="groupNameInputL">Name für Gruppe L<input id="groupNameInputL" type="text" placeholder="Name eingeben" maxlength="16" autocomplete="off"></label>
     </div>
     <div class="intro-points">
       <div class="intro-point"><strong>−5 Sekunden</strong>Jede falsche Kugel kostet 5 Sekunden</div>
-      <div class="intro-point"><strong>Restzeit = Punkte</strong>Die aktive Gruppe erhält die verbleibenden Sekunden</div>
-      <div class="intro-point"><strong>Strafzeit: +10 s</strong>Kassengong bei den ersten beiden Bestrafungen; jede dritte löst ein Blitz-Spiel (Mathe oder Erdkunde) aus</div>
+      <div class="intro-point"><strong>Restzeit = Punkte</strong></div>
+      <div class="intro-point"><strong>Strafzeit: +10 s</strong></div>
     </div>
-    <p>Die Zeit wird automatisch an die Aufgabe angepasst. Bei Zeitablauf gibt es 0 Punkte. In der 5er-Runde wechseln sich die Gruppen ebenfalls ab. In der Zahlenjagd sucht die aktive Gruppe einen Rechenweg zur Zielzahl; die Lehrkraft bestätigt die Antwort.</p>
     <div class="modal-actions">
       <button type="button" class="btn primary" onclick="beginFromIntro('single')">EINZELSPIEL</button>
       <button type="button" class="btn round" onclick="beginFromIntro('round')">5ER-RUNDE STARTEN</button>
@@ -490,20 +535,21 @@ button:disabled { cursor: not-allowed; }
 <div class="overlay" id="extraGameOverlay" role="dialog" aria-modal="true" aria-labelledby="extraGameTitle">
   <div class="modal extra-game-modal">
     <button type="button" class="modal-close" onclick="skipExtraGame()" aria-label="Zusatzspiel beenden">×</button>
-    <div class="extra-game-kicker">Jede dritte Bestrafung löst dieses Spiel aus</div>
+    <div class="extra-points-clip" id="extraPointsClip" aria-label="Punkte der Frage"><span id="extraPointsClipValue">10</span>&nbsp;P</div>
+    <div class="extra-game-kicker">Jede dritte Bestrafung löst dieses Spiel aus · richtig = 10 bis 30 Bonuspunkte</div>
     <h2 id="extraGameTitle">Blitz-1×1</h2>
     <p id="extraGameOwner"></p>
     <div class="extra-game-question" id="extraGameQuestion">4 × 1</div>
     <div class="extra-game-timer" id="extraGameTimer">00:15</div>
     <div class="extra-game-answers" id="extraGameAnswers"></div>
-    <p class="extra-game-msg" id="extraGameMsg" role="status" aria-live="assertive">Richtig = 10 Bonuspunkte. Das Hauptspiel ist pausiert.</p>
+    <p class="extra-game-msg" id="extraGameMsg" role="status" aria-live="assertive">Richtig = bis zu 30 Bonuspunkte. Das Hauptspiel ist pausiert.</p>
   </div>
 </div>
 <div class="overlay" id="rulesOverlay" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" onclick="rulesBackdrop(event)">
   <div class="modal rules-modal">
     <button type="button" class="modal-close" onclick="closeRules()" aria-label="Regeln schließen">×</button>
     <h2 id="rulesTitle">Spielregeln &amp; Merksätze</h2>
-    <p><strong>So wird gespielt:</strong> Gruppe R und Gruppe L lösen abwechselnd eine Aufgabe. Bei den Kugelspielen werden richtige Kugeln grün und falsche Kugeln rot. Jede falsche Kugel kostet 5 Sekunden. Die verbleibenden Sekunden werden der aktiven Gruppe als Punkte gutgeschrieben. Der Button <strong>„Strafzeit +10 s“</strong> steht immer unter der wartenden Gruppe und erhöht den Countdown der aktiven gegnerischen Gruppe. Bei den ersten beiden Bestrafungen ertönt ein Kassengong; jede dritte Bestrafung derselben Gruppe startet automatisch ein Blitz-1×1-Zusatzspiel. Dafür wird das Hauptspiel pausiert. Es wartet abwechselnd eine 1×1-Aufgabe oder eine Allgemeinwissens-Frage aus der Erdkunde (Hauptstädte, Länder, Flüsse, Meere, Kontinente). Eine richtige Antwort innerhalb von 15 Sekunden gibt 10 Bonuspunkte.</p>
+    <p><strong>So wird gespielt:</strong> Gruppe R und Gruppe L lösen abwechselnd eine Aufgabe. Bei den Kugelspielen werden richtige Kugeln grün und falsche Kugeln rot. Jede falsche Kugel kostet 5 Sekunden. Die verbleibenden Sekunden werden der aktiven Gruppe als Punkte gutgeschrieben. Der Button <strong>„Strafzeit +10 s“</strong> steht immer unter der wartenden Gruppe und erhöht den Countdown der aktiven gegnerischen Gruppe. Bei den ersten beiden Bestrafungen ertönt ein Kassengong; jede dritte Bestrafung derselben Gruppe startet automatisch ein Blitz-1×1-Zusatzspiel. Dafür wird das Hauptspiel pausiert. Es wartet abwechselnd eine 1×1-Aufgabe oder eine Allgemeinwissens-Frage (Erdkunde, Astronomie, Physik, Chemie, Biologie). Je schwerer die Frage, desto mehr Punkte: eine richtige Antwort innerhalb von 15 Sekunden bringt 10 bis 30 Bonuspunkte (in 5er-Schritten).</p>
     <h3>Endziffernregel</h3>
     <div class="rules-list">
       <div class="rule-row"><div class="rule-divisor">: 2</div><div class="rule-text">Durch <strong>2</strong> teilbar ist eine Zahl mit der Endziffer <strong>0, 2, 4, 6 oder 8</strong>.</div></div>
@@ -846,6 +892,7 @@ function generateSignedTask() {
 }
 // Zahlenjagd
 var targetValue = 0;
+var targetSolutionSteps = [];
 var solutionNumbers = [];
 var solutionIndices = [];
 var targetSolutionExpression = '';
@@ -881,6 +928,7 @@ var extraAnswers = [];
 var extraSelectedAnswer = null;
 var extraGameKind = 'math';
 var extraCorrectText = '';
+var extraBonusPoints = 10;
 var lastExtraGameResult = '';
 
 function $(id) { return document.getElementById(id); }
@@ -1262,6 +1310,19 @@ function buildTargetExpression(nums,ops) {
   }
   return expr;
 }
+function buildTargetSteps(nums,ops) {
+  var steps=[], v=nums[0];
+  for (var i=0;i<ops.length;i++) {
+    var n=nums[i+1], op=ops[i], res;
+    if (op==='+') res=v+n;
+    else if (op==='-') res=v-n;
+    else if (op==='*') res=v*n;
+    else res=v/n;
+    steps.push(''+v+opSymbol(op)+n+' = '+res);
+    v=res;
+  }
+  return steps;
+}
 function generateTargetTask() {
   taskType='target';
   numbers=generateTargetNumbers();
@@ -1286,6 +1347,7 @@ function generateTargetTask() {
     solutionIndices=indices;
     solutionNumbers=vals;
     targetSolutionExpression=buildTargetExpression(vals,ops)+' = '+value;
+    targetSolutionSteps=buildTargetSteps(vals,ops);
     return;
   }
   // Sicherer, immer gültiger Ersatz
@@ -1293,6 +1355,7 @@ function generateTargetTask() {
   solutionNumbers=[numbers[0],numbers[1]];
   targetValue=numbers[0]+numbers[1];
   targetSolutionExpression=buildTargetExpression(solutionNumbers,['+'])+' = '+targetValue;
+  targetSolutionSteps=buildTargetSteps(solutionNumbers,['+']);
 }
 
 function refillTaskBag() {
@@ -1487,36 +1550,214 @@ function addPenaltyTime(sourceButton) {
 }
 // Allgemeinwissen (Erdkunde) für das Blitz-Zusatzspiel – a[0] ist immer die richtige Antwort
 var EXTRA_GK = [
-  { q: 'Was ist die Hauptstadt von Japan?', a: ['Tokio', 'Osaka', 'Kyoto', 'Nagoya'] },
-  { q: 'Was ist die Hauptstadt von Italien?', a: ['Rom', 'Mailand', 'Neapel', 'Venedig'] },
-  { q: 'Was ist die Hauptstadt von Spanien?', a: ['Madrid', 'Barcelona', 'Sevilla', 'Valencia'] },
-  { q: 'Was ist die Hauptstadt von Brasilien?', a: ['Brasília', 'Rio de Janeiro', 'São Paulo', 'Salvador'] },
-  { q: 'Was ist die Hauptstadt der USA?', a: ['Washington, D.C.', 'New York', 'Los Angeles', 'Chicago'] },
-  { q: 'Was ist die Hauptstadt von Kanada?', a: ['Ottawa', 'Toronto', 'Vancouver', 'Montreal'] },
-  { q: 'Was ist die Hauptstadt von Australien?', a: ['Canberra', 'Sydney', 'Melbourne', 'Perth'] },
-  { q: 'Was ist die Hauptstadt von Ägypten?', a: ['Kairo', 'Alexandria', 'Luxor', 'Gizeh'] },
-  { q: 'Was ist die Hauptstadt von Polen?', a: ['Warschau', 'Krakau', 'Danzig', 'Breslau'] },
-  { q: 'Was ist die Hauptstadt von China?', a: ['Peking', 'Shanghai', 'Hongkong', 'Guangzhou'] },
-  { q: 'Was ist die Hauptstadt von Russland?', a: ['Moskau', 'St. Petersburg', 'Kiew', 'Nowosibirsk'] },
-  { q: 'Auf welchem Kontinent liegt Ägypten?', a: ['Afrika', 'Asien', 'Europa', 'Südamerika'] },
-  { q: 'Auf welchem Kontinent liegt Brasilien?', a: ['Südamerika', 'Nordamerika', 'Afrika', 'Asien'] },
-  { q: 'Auf welchem Kontinent liegt Indien?', a: ['Asien', 'Afrika', 'Europa', 'Australien'] },
-  { q: 'Auf welchem Kontinent liegt die Sahara?', a: ['Afrika', 'Asien', 'Australien', 'Nordamerika'] },
-  { q: 'In welchem Kontinent liegt der Amazonas?', a: ['Südamerika', 'Afrika', 'Asien', 'Nordamerika'] },
-  { q: 'Was ist der größte Kontinent der Erde?', a: ['Asien', 'Europa', 'Afrika', 'Nordamerika'] },
-  { q: 'Was ist das größte Land der Erde?', a: ['Russland', 'China', 'Kanada', 'USA'] },
-  { q: 'Welcher Fluss fließt durch Paris?', a: ['die Seine', 'die Themse', 'der Rhein', 'die Donau'] },
-  { q: 'Welcher Fluss fließt durch London?', a: ['die Themse', 'die Seine', 'der Rhein', 'die Elbe'] },
-  { q: 'Durch welche Stadt fließt der Rhein?', a: ['Köln', 'Berlin', 'Hamburg', 'München'] },
-  { q: 'In welches Meer mündet der Rhein?', a: ['die Nordsee', 'die Ostsee', 'das Mittelmeer', 'die Adria'] },
-  { q: 'Welcher Fluss fließt durch Rom?', a: ['der Tiber', 'der Po', 'der Rhein', 'der Arno'] },
-  { q: 'An welchen Ozean grenzt Brasilien?', a: ['den Atlantik', 'den Pazifik', 'den Indischen Ozean', 'die Nordsee'] },
-  { q: 'Welches Meer liegt zwischen Griechenland und der Türkei?', a: ['die Ägäis', 'das Mittelmeer', 'die Adria', 'das Schwarze Meer'] },
-  { q: 'Welches Land grenzt an die Schweiz?', a: ['Österreich', 'Polen', 'Dänemark', 'Portugal'] },
-  { q: 'Welches Land grenzt NICHT an Deutschland?', a: ['Spanien', 'Österreich', 'Frankreich', 'Polen'] },
-  { q: 'Welches Land grenzt an Portugal?', a: ['Spanien', 'Frankreich', 'Italien', 'Marokko'] },
-  { q: 'Welches Land liegt südlich der USA?', a: ['Mexiko', 'Kanada', 'Brasilien', 'Kuba'] },
-  { q: 'In welchem Land liegt die Stadt Rom?', a: ['Italien', 'Spanien', 'Griechenland', 'Frankreich'] }
+  // ===== Erdkunde: Hauptstädte (1-33) =====
+  { q: 'Was ist die Hauptstadt von Japan?', a: ['Tokio', 'Osaka', 'Kyoto', 'Nagoya'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Italien?', a: ['Rom', 'Mailand', 'Neapel', 'Venedig'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Spanien?', a: ['Madrid', 'Barcelona', 'Sevilla', 'Valencia'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Brasilien?', a: ['Brasília', 'Rio de Janeiro', 'São Paulo', 'Salvador'], p: 15 },
+  { q: 'Was ist die Hauptstadt der USA?', a: ['Washington, D.C.', 'New York', 'Los Angeles', 'Chicago'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Kanada?', a: ['Ottawa', 'Toronto', 'Vancouver', 'Montreal'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Australien?', a: ['Canberra', 'Sydney', 'Melbourne', 'Perth'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Ägypten?', a: ['Kairo', 'Alexandria', 'Luxor', 'Gizeh'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Polen?', a: ['Warschau', 'Krakau', 'Danzig', 'Breslau'], p: 15 },
+  { q: 'Was ist die Hauptstadt von China?', a: ['Peking', 'Shanghai', 'Hongkong', 'Guangzhou'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Russland?', a: ['Moskau', 'St. Petersburg', 'Kiew', 'Nowosibirsk'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Frankreich?', a: ['Paris', 'Marseille', 'Lyon', 'Nizza'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Österreich?', a: ['Wien', 'Salzburg', 'Graz', 'Innsbruck'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Ungarn?', a: ['Budapest', 'Prag', 'Warschau', 'Bukarest'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Tschechien?', a: ['Prag', 'Brno', 'Bratislava', 'Krakau'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Belgien?', a: ['Brüssel', 'Antwerpen', 'Brügge', 'Gent'], p: 10 },
+  { q: 'Was ist die Hauptstadt der Niederlande?', a: ['Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Dänemark?', a: ['Kopenhagen', 'Aarhus', 'Oslo', 'Stockholm'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Schweden?', a: ['Stockholm', 'Malmö', 'Göteborg', 'Helsinki'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Norwegen?', a: ['Oslo', 'Bergen', 'Trondheim', 'Stavanger'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Finnland?', a: ['Helsinki', 'Tampere', 'Turku', 'Oulu'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Griechenland?', a: ['Athen', 'Thessaloniki', 'Sparta', 'Olympia'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Portugal?', a: ['Lissabon', 'Porto', 'Sevilla', 'Valencia'], p: 15 },
+  { q: 'Was ist die Hauptstadt der Schweiz?', a: ['Bern', 'Zürich', 'Genf', 'Luzern'], p: 10 },
+  { q: 'Was ist die Hauptstadt von Irland?', a: ['Dublin', 'Kork', 'Galway', 'Belfast'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Island?', a: ['Reykjavik', 'Oslo', 'Kopenhagen', 'Helsinki'], p: 20 },
+  { q: 'Was ist die Hauptstadt von Argentinien?', a: ['Buenos Aires', 'Santiago', 'Lima', 'Bogotá'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Chile?', a: ['Santiago', 'Buenos Aires', 'Lima', 'La Paz'], p: 20 },
+  { q: 'Was ist die Hauptstadt von Peru?', a: ['Lima', 'Cusco', 'Santiago', 'Quito'], p: 20 },
+  { q: 'Was ist die Hauptstadt von Kolumbien?', a: ['Bogotá', 'Quito', 'Lima', 'Caracas'], p: 20 },
+  { q: 'Was ist die Hauptstadt von Südafrika?', a: ['Pretoria', 'Kapstadt', 'Johannesburg', 'Durban'], p: 20 },
+  { q: 'Was ist die Hauptstadt von Marokko?', a: ['Rabat', 'Casablanca', 'Marrakesch', 'Algier'], p: 20 },
+  { q: 'Was ist die Hauptstadt von Algerien?', a: ['Algier', 'Tunis', 'Kairo', 'Rabat'], p: 20 },
+  { q: 'Was ist die Hauptstadt von Tunesien?', a: ['Tunis', 'Algier', 'Tripolis', 'Kairo'], p: 20 },
+  // ===== Erdkunde: Kontinente & Länder (34-45) =====
+  { q: 'Auf welchem Kontinent liegt Ägypten?', a: ['Afrika', 'Asien', 'Europa', 'Südamerika'], p: 10 },
+  { q: 'Auf welchem Kontinent liegt Brasilien?', a: ['Südamerika', 'Nordamerika', 'Afrika', 'Asien'], p: 10 },
+  { q: 'Auf welchem Kontinent liegt Indien?', a: ['Asien', 'Afrika', 'Europa', 'Australien'], p: 10 },
+  { q: 'Auf welchem Kontinent liegt die Sahara?', a: ['Afrika', 'Asien', 'Australien', 'Nordamerika'], p: 10 },
+  { q: 'In welchem Kontinent liegt der Amazonas?', a: ['Südamerika', 'Afrika', 'Asien', 'Nordamerika'], p: 10 },
+  { q: 'Was ist der größte Kontinent der Erde?', a: ['Asien', 'Europa', 'Afrika', 'Nordamerika'], p: 10 },
+  { q: 'Was ist das größte Land der Erde?', a: ['Russland', 'China', 'Kanada', 'USA'], p: 10 },
+  { q: 'Was ist die Hauptstadt der Türkei?', a: ['Ankara', 'Istanbul', 'Izmir', 'Antalya'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Indien?', a: ['Neu-Delhi', 'Mumbai', 'Kalkutta', 'Bangalore'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Thailand?', a: ['Bangkok', 'Hanoi', 'Tokio', 'Seoul'], p: 20 },
+  { q: 'Was ist die Hauptstadt von Vietnam?', a: ['Hanoi', 'Bangkok', 'Saigon', 'Peking'], p: 20 },
+  { q: 'Was ist die Hauptstadt von Südkorea?', a: ['Seoul', 'Peking', 'Tokio', 'Bangkok'], p: 15 },
+  { q: 'Was ist die Hauptstadt von Großbritannien?', a: ['London', 'Manchester', 'Liverpool', 'Edinburgh'], p: 10 },
+  { q: 'Welches Land grenzt NICHT an Deutschland?', a: ['Spanien', 'Österreich', 'Frankreich', 'Polen'], p: 10 },
+  { q: 'Welches Land grenzt an Portugal?', a: ['Spanien', 'Frankreich', 'Italien', 'Marokko'], p: 10 },
+  { q: 'Welches Land liegt südlich der USA?', a: ['Mexiko', 'Kanada', 'Brasilien', 'Kuba'], p: 10 },
+  { q: 'In welchem Land liegt die Stadt Rom?', a: ['Italien', 'Spanien', 'Griechenland', 'Frankreich'], p: 10 },
+  { q: 'Welches Land grenzt an die Schweiz?', a: ['Österreich', 'Polen', 'Dänemark', 'Portugal'], p: 10 },
+  // ===== Erdkunde: Deutschland, Flüsse, Berge, Gewässer (46-70) =====
+  { q: 'Was ist die Hauptstadt Deutschlands?', a: ['Berlin', 'München', 'Hamburg', 'Frankfurt'], p: 10 },
+  { q: 'Wie heißt das größte Bundesland Deutschlands?', a: ['Bayern', 'Nordrhein-Westfalen', 'Niedersachsen', 'Sachsen'], p: 10 },
+  { q: 'Welcher Fluss ist der längste Deutschlands?', a: ['der Rhein', 'die Donau', 'die Elbe', 'die Weser'], p: 15 },
+  { q: 'Wie heißt der höchste Berg Deutschlands?', a: ['die Zugspitze', 'der Brocken', 'der Feldberg', 'der Watzmann'], p: 10 },
+  { q: 'An welches Meer grenzt Deutschland im Nordwesten?', a: ['die Nordsee', 'die Ostsee', 'die Adria', 'das Mittelmeer'], p: 10 },
+  { q: 'An welches Meer grenzt Deutschland im Nordosten?', a: ['die Ostsee', 'die Nordsee', 'das Rote Meer', 'die Arktis'], p: 10 },
+  { q: 'Wie heißt der höchste Berg der Welt?', a: ['der Mount Everest', 'der Mont Blanc', 'das Matterhorn', 'der Kilimandscharo'], p: 10 },
+  { q: 'In welchem Gebirge liegt der Mount Everest?', a: ['im Himalaya', 'in den Alpen', 'in den Anden', 'im Atlas'], p: 10 },
+  { q: 'Wie heißt der höchste Berg Afrikas?', a: ['der Kilimandscharo', 'der Mount Kenya', 'der Atlas', 'der Rwenzori'], p: 15 },
+  { q: 'In welchem Land liegt das Matterhorn?', a: ['in der Schweiz', 'in Österreich', 'in Italien', 'in Frankreich'], p: 15 },
+  { q: 'Was ist das höchste Gebirge Europas?', a: ['die Alpen', 'der Himalaya', 'das Atlasgebirge', 'die Karpaten'], p: 10 },
+  { q: 'Welcher Fluss fließt durch Paris?', a: ['die Seine', 'die Themse', 'der Rhein', 'die Donau'], p: 15 },
+  { q: 'Welcher Fluss fließt durch London?', a: ['die Themse', 'die Seine', 'der Rhein', 'die Elbe'], p: 15 },
+  { q: 'Durch welche Stadt fließt der Rhein?', a: ['Köln', 'Berlin', 'Hamburg', 'München'], p: 10 },
+  { q: 'In welches Meer mündet der Rhein?', a: ['die Nordsee', 'die Ostsee', 'das Mittelmeer', 'die Adria'], p: 20 },
+  { q: 'Welcher Fluss fließt durch Rom?', a: ['der Tiber', 'der Po', 'der Rhein', 'der Arno'], p: 20 },
+  { q: 'An welchen Ozean grenzt Brasilien?', a: ['den Atlantik', 'den Pazifik', 'den Indischen Ozean', 'die Nordsee'], p: 15 },
+  { q: 'Welches Meer liegt zwischen Griechenland und der Türkei?', a: ['die Ägäis', 'das Mittelmeer', 'die Adria', 'das Schwarze Meer'], p: 20 },
+  { q: 'Wie heißt der längste Fluss der Erde?', a: ['der Nil', 'der Amazonas', 'der Mississippi', 'der Jangtsekiang'], p: 10 },
+  { q: 'Welcher Fluss führt das meiste Wasser der Erde?', a: ['der Amazonas', 'der Nil', 'der Rhein', 'der Mekong'], p: 15 },
+  { q: 'Auf welchem Kontinent liegen die Anden?', a: ['in Südamerika', 'in Asien', 'in Nordamerika', 'in Afrika'], p: 10 },
+  { q: 'Wie heißt der größte See Deutschlands?', a: ['der Bodensee', 'die Müritz', 'der Chiemsee', 'der Starnberger See'], p: 10 },
+  { q: 'Welcher Fluss fließt durch Wien?', a: ['die Donau', 'der Rhein', 'die Elbe', 'die Isar'], p: 15 },
+  { q: 'In welchem Ozean liegt die Insel Madagaskar?', a: ['im Indischen Ozean', 'im Atlantik', 'im Pazifik', 'im Südpolarmeer'], p: 15 },
+  { q: 'In welchem Land liegt der Vulkan Vesuv?', a: ['in Italien', 'in Griechenland', 'in Spanien', 'in der Türkei'], p: 15 },
+  // ===== Erdkunde: Wüsten, Inseln, Rekorde (71-86) =====
+  { q: 'Wie heißt die größte Wüste der Erde?', a: ['die Sahara', 'die Gobi', 'die Kalahari', 'die Atacama'], p: 10 },
+  { q: 'Welches ist die trockenste Wüste der Erde?', a: ['die Atacama-Wüste', 'die Sahara', 'die Gobi', 'die Kalahari'], p: 25 },
+  { q: 'Wie heißt die größte Insel der Erde?', a: ['Grönland', 'Madagaskar', 'Island', 'Neuguinea'], p: 10 },
+  { q: 'Was ist der größte Ozean der Erde?', a: ['der Pazifik', 'der Atlantik', 'der Indische Ozean', 'die Arktis'], p: 10 },
+  { q: 'Wie heißt der tiefste Punkt der Weltmeere?', a: ['das Marianengraben', 'das Tote Meer', 'der Atlantikgraben', 'der Sundagraben'], p: 30 },
+  { q: 'Wie heißt der höchste Vulkan Europas?', a: ['der Ätna', 'der Vesuv', 'der Stromboli', 'der Teide'], p: 20 },
+  { q: 'Welches Land grenzt an Österreich?', a: ['Deutschland', 'Polen', 'Dänemark', 'Portugal'], p: 10 },
+  // ===== Astronomie (87-116) =====
+  { q: 'Was ist die Sonne?', a: ['ein Stern', 'ein Planet', 'ein Mond', 'ein Komet'], p: 10 },
+  { q: 'Welcher Planet ist der größte unseres Sonnensystems?', a: ['Jupiter', 'Saturn', 'die Erde', 'Neptun'], p: 10 },
+  { q: 'Welcher Planet ist der kleinste unseres Sonnensystems?', a: ['Merkur', 'Mars', 'Venus', 'die Erde'], p: 15 },
+  { q: 'Welcher Himmelskörper umkreist die Erde?', a: ['der Mond', 'der Mars', 'die Venus', 'der Jupiter'], p: 10 },
+  { q: 'Welcher Planet ist der Sonne am nächsten?', a: ['Merkur', 'Venus', 'die Erde', 'Mars'], p: 10 },
+  { q: 'Welcher Planet ist von der Sonne aus gesehen der dritte?', a: ['die Erde', 'Mars', 'Venus', 'Jupiter'], p: 10 },
+  { q: 'Welcher Planet wird „roter Planet“ genannt?', a: ['Mars', 'Venus', 'Jupiter', 'Merkur'], p: 10 },
+  { q: 'Welcher Planet ist für seine auffälligen Ringe bekannt?', a: ['Saturn', 'Jupiter', 'Uranus', 'Mars'], p: 10 },
+  { q: 'Wie heißt unser Heimatsternensystem?', a: ['das Sonnensystem', 'die Milchstraße', 'das Andromeda-System', 'der Orion'], p: 10 },
+  { q: 'Wie heißt unsere Heimatgalaxie?', a: ['die Milchstraße', 'Andromeda', 'der Große Wagen', 'der Orion'], p: 10 },
+  { q: 'Wie viele Monde hat die Erde?', a: ['einen', 'zwei', 'drei', 'vier'], p: 10 },
+  { q: 'Welcher Himmelskörper hat den größten Einfluss auf Ebbe und Flut?', a: ['der Mond', 'die Sonne', 'der Mars', 'der Jupiter'], p: 15 },
+  { q: 'Was passiert bei einer totalen Sonnenfinsternis?', a: ['Der Mond verdeckt die Sonne', 'die Erde verdeckt die Sonne', 'die Sonne verdeckt die Erde', 'ein Komet verdeckt die Sonne'], p: 15 },
+  { q: 'Wie lange braucht das Licht der Sonne bis zur Erde?', a: ['etwa 8 Minuten', '8 Sekunden', '8 Stunden', '8 Tage'], p: 20 },
+  { q: 'Wie schnell ist das Licht ungefähr?', a: ['300 000 km pro Sekunde', '1 000 km/s', '30 000 km/s', '3 Millionen km/s'], p: 15 },
+  { q: 'Was ist eine Sternschnuppe eigentlich?', a: ['ein Meteor', 'ein Stern', 'ein Komet', 'ein Planet'], p: 20 },
+  { q: 'Wie heißt die nächstgelegene Galaxie zur Milchstraße?', a: ['Andromeda', 'Orion', 'Sirius', 'der Große Wagen'], p: 25 },
+  { q: 'Wie heißt unser Mond lateinisch?', a: ['Luna', 'Terra', 'Sol', 'Mars'], p: 20 },
+  { q: 'Wie heißt der hellste Stern am Nachthimmel?', a: ['Sirius', 'der Polarstern', 'Beteigeuze', 'Aldebaran'], p: 25 },
+  { q: 'Wie heißt der Stern, der fast genau über dem Nordpol steht?', a: ['der Polarstern', 'Sirius', 'Beteigeuze', 'der Große Wagen'], p: 15 },
+  { q: 'Wie viele Planeten hat unser Sonnensystem?', a: ['acht', 'sieben', 'neun', 'zehn'], p: 10 },
+  { q: 'Welcher Planet hat die meisten Monde?', a: ['Jupiter', 'Saturn', 'Uranus', 'Merkur'], p: 15 },
+  { q: 'Welcher Planet ist der heißeste?', a: ['Venus', 'Merkur', 'Mars', 'Jupiter'], p: 15 },
+  { q: 'Wie lange dauert ein Jahr auf der Erde ungefähr?', a: ['365 Tage', '100 Tage', '500 Tage', '1000 Tage'], p: 10 },
+  { q: 'Wie lange dauert ein Tag auf der Erde?', a: ['24 Stunden', '12 Stunden', '48 Stunden', '30 Stunden'], p: 10 },
+  { q: 'Warum gibt es Jahreszeiten?', a: ['Weil die Erdachse geneigt ist', 'weil sich die Sonne dreht', 'weil der Mond die Erde beschattet', 'weil die Erde schneller wird'], p: 15 },
+  { q: 'Woraus bestehen Kometen hauptsächlich?', a: ['Eis und Staub', 'Feuer', 'reines Gestein', 'reines Gas'], p: 20 },
+  { q: 'Welche Raumsonde brachte die ersten Menschen zum Mond?', a: ['Apollo 11', 'Apollo 13', 'die ISS', 'das Space Shuttle'], p: 15 },
+  { q: 'Wer war der erste Mensch auf dem Mond?', a: ['Neil Armstrong', 'Buzz Aldrin', 'Michael Collins', 'Juri Gagarin'], p: 10 },
+  { q: 'Wer war der erste Mensch im Weltall?', a: ['Juri Gagarin', 'Neil Armstrong', 'Buzz Aldrin', 'Tim Peake'], p: 10 },
+  // ===== Physik (117-146) =====
+  { q: 'Wie heißt die Einheit der Kraft?', a: ['das Newton', 'das Joule', 'das Watt', 'das Volt'], p: 10 },
+  { q: 'Wie heißt die Einheit der Energie?', a: ['das Joule', 'das Newton', 'das Watt', 'das Ampere'], p: 15 },
+  { q: 'Wie heißt die Einheit der Leistung?', a: ['das Watt', 'das Joule', 'das Volt', 'das Ohm'], p: 15 },
+  { q: 'Wie heißt die Einheit der elektrischen Spannung?', a: ['das Volt', 'das Ampere', 'das Ohm', 'das Watt'], p: 15 },
+  { q: 'Wie heißt die Einheit des elektrischen Stroms?', a: ['das Ampere', 'das Volt', 'das Watt', 'das Newton'], p: 15 },
+  { q: 'Was ist schneller: Licht oder Schall?', a: ['das Licht', 'der Schall', 'beide gleich schnell', 'kommt darauf an'], p: 10 },
+  { q: 'Warum sieht man zuerst den Blitz und hört dann den Donner?', a: ['Weil Licht schneller ist als Schall', 'weil Donner lauter ist', 'weil der Blitz heißer ist', 'weil Schall sich verliert'], p: 10 },
+  { q: 'Was ist Schall?', a: ['eine Welle', 'ein Teilchen', 'ein Gas', 'ein Lichtstrahl'], p: 15 },
+  { q: 'Wie verbreitet sich Licht?', a: ['geradlinig', 'im Kreis', 'gewunden', 'zufällig'], p: 10 },
+  { q: 'Was entsteht, wenn Sonnenlicht in Regentropfen gebrochen wird?', a: ['ein Regenbogen', 'ein Schatten', 'ein Blitz', 'Nebel'], p: 10 },
+  { q: 'Aus wie vielen Hauptfarben besteht ein Regenbogen?', a: ['sieben', 'drei', 'fünf', 'zwölf'], p: 10 },
+  { q: 'Welche Farben hat ein Regenbogen?', a: ['Rot, Orange, Gelb, Grün, Blau, Indigo, Violett', 'nur Blau und Grün', 'nur Rot und Gelb', 'Schwarz und Weiß'], p: 20 },
+  { q: 'Was macht ein Spiegel mit Licht?', a: ['Er wirft es zurück', 'Er schluckt es', 'Er lässt es durch', 'Er verstärkt es'], p: 10 },
+  { q: 'Was passiert mit Licht in einer Linse?', a: ['Es wird gebrochen', 'Es wird zurückgeworfen', 'Es verschwindet', 'Es wird wärmer'], p: 15 },
+  { q: 'Was ist die Schwerkraft?', a: ['die Anziehungskraft zwischen Massen', 'die Kraft des Windes', 'eine Magnetkraft', 'die Kraft des Lichts'], p: 10 },
+  { q: 'Welcher Physiker wird mit dem Apfel und der Schwerkraft verbunden?', a: ['Isaac Newton', 'Albert Einstein', 'Galileo Galilei', 'Blaise Pascal'], p: 10 },
+  { q: 'Wie heißt die Einheit des Drucks?', a: ['das Pascal', 'das Newton', 'das Joule', 'das Watt'], p: 20 },
+  { q: 'Warum schwimmt ein Schiff auf dem Wasser?', a: ['wegen des Auftriebs', 'weil es schnell ist', 'wegen des Windes', 'weil Wasser leicht ist'], p: 15 },
+  { q: 'Warum schwimmt Eis auf Wasser?', a: ['Weil Eis eine geringere Dichte hat als flüssiges Wasser', 'Weil Eis schwerer ist', 'Weil Eis heißer ist', 'Weil Wasser es nach oben drückt'], p: 20 },
+  { q: 'Wie viel wiegt 1 Liter Wasser ungefähr?', a: ['1 Kilogramm', '10 kg', '100 g', '5 kg'], p: 10 },
+  { q: 'Was ist die Dichte?', a: ['Masse pro Volumen', 'Masse mal Volumen', 'Gewicht mal Höhe', 'Länge mal Breite'], p: 15 },
+  { q: 'Was passiert bei 0 °C mit Wasser?', a: ['Es gefriert', 'Es kocht', 'Es verdunstet', 'Es explodiert'], p: 10 },
+  { q: 'Bei wie viel Grad Celsius kocht Wasser?', a: ['100 °C', '90 °C', '80 °C', '120 °C'], p: 10 },
+  { q: 'Wie heißt der Übergang von flüssig zu gasförmig?', a: ['Verdampfen', 'Schmelzen', 'Gefrieren', 'Kondensieren'], p: 10 },
+  { q: 'Wie heißt der Übergang von gasförmig zu flüssig?', a: ['Kondensation', 'Verdampfung', 'Schmelzen', 'Sublimation'], p: 15 },
+  { q: 'Was ist Wärme?', a: ['eine Form von Energie', 'ein Stoff', 'eine Flüssigkeit', 'eine Kraft'], p: 15 },
+  { q: 'Wie überträgt sich Wärme in einem Metallstab am schnellsten?', a: ['durch Leitung', 'durch Schall', 'durch Strahlung', 'durch Licht'], p: 15 },
+  { q: 'Welche Magnetpole ziehen sich an?', a: ['Nord und Süd', 'Nord und Nord', 'Süd und Süd', 'alle Pole'], p: 10 },
+  { q: 'Was ist ein Schatten?', a: ['ein Bereich, in den kein Licht fällt', 'dunkle Farbe', 'eine Art Spiegel', 'gesammeltes Licht'], p: 10 },
+  { q: 'Was passiert mit einem Metallstab, wenn man ihn erhitzt?', a: ['Er dehnt sich aus', 'Er wird kürzer', 'Er zerfällt', 'Er wird kälter'], p: 15 },
+  // ===== Chemie (147-174) =====
+  { q: 'Wie heißt die chemische Formel für Wasser?', a: ['H₂O', 'CO₂', 'O₂', 'H₂'], p: 10 },
+  { q: 'Wie heißt die chemische Formel für Sauerstoff?', a: ['O₂', 'H₂O', 'CO₂', 'N₂'], p: 10 },
+  { q: 'Wie heißt die chemische Formel für Kohlendioxid?', a: ['CO₂', 'CO', 'O₂', 'C₂O'], p: 10 },
+  { q: 'Welches Gas macht den größten Teil unserer Luft aus?', a: ['Stickstoff', 'Sauerstoff', 'Kohlendioxid', 'Wasserstoff'], p: 15 },
+  { q: 'Welches Gas brauchen Menschen zum Atmen?', a: ['Sauerstoff', 'Stickstoff', 'Kohlendioxid', 'Wasserstoff'], p: 10 },
+  { q: 'Welches Gas geben Pflanzen bei der Photosynthese ab?', a: ['Sauerstoff', 'Kohlendioxid', 'Stickstoff', 'Methan'], p: 15 },
+  { q: 'Wie erkennt man eine Säure am pH-Wert?', a: ['pH kleiner als 7', 'pH gleich 7', 'pH größer als 7', 'pH gleich 0'], p: 15 },
+  { q: 'Wie heißt das chemische Symbol für Gold?', a: ['Au', 'Ag', 'Fe', 'Pb'], p: 15 },
+  { q: 'Wie heißt das chemische Symbol für Silber?', a: ['Ag', 'Au', 'Fe', 'Cu'], p: 15 },
+  { q: 'Wie heißt das chemische Symbol für Eisen?', a: ['Fe', 'Ir', 'E', 'En'], p: 15 },
+  { q: 'Wie heißt das chemische Symbol für Wasserstoff?', a: ['H', 'O', 'W', 'Hy'], p: 10 },
+  { q: 'Wie heißt das chemische Symbol für Kohlenstoff?', a: ['C', 'Co', 'Ca', 'K'], p: 15 },
+  { q: 'Was ist ein chemisches Element?', a: ['ein Stoff, der nicht weiter zerlegt werden kann', 'eine Mischung', 'eine Verbindung', 'eine Lösung'], p: 15 },
+  { q: 'Was ist eine Mischung?', a: ['zwei oder mehr Stoffe, die nebeneinander vorliegen', 'ein neuer Stoff', 'ein Element', 'eine Atomsorte'], p: 15 },
+  { q: 'Was braucht eine Kerze zum Brennen?', a: ['Sauerstoff', 'Stickstoff', 'Wasserstoff', 'Helium'], p: 10 },
+  { q: 'Wie löscht man einen Brand in einer Pfanne am besten?', a: ['einen Deckel darauf legen', 'Wasser drauf gießen', 'hineinblasen', 'kräftig schütteln'], p: 10 },
+  { q: 'Was sind Edelgase?', a: ['Gase, die kaum mit anderen Stoffen reagieren', 'besonders giftige Gase', 'sehr teure Gase', 'flüssige Gase'], p: 20 },
+  { q: 'Wie heißt das häufigste Element im Weltall?', a: ['Wasserstoff', 'Sauerstoff', 'Eisen', 'Gold'], p: 20 },
+  { q: 'Wie heißt das häufigste Metall in der Erdkruste?', a: ['Aluminium', 'Eisen', 'Kupfer', 'Gold'], p: 20 },
+  { q: 'Was ist eine Legierung?', a: ['eine Mischung aus mindestens zwei Metallen', 'ein reines Element', 'eine Säure', 'ein Salz'], p: 15 },
+  { q: 'Woraus besteht Kochsalz?', a: ['Natrium und Chlor', 'Natrium und Sauerstoff', 'Kalium und Jod', 'Calcium und Kohlenstoff'], p: 20 },
+  { q: 'Was ist ein Atom?', a: ['die kleinste Einheit eines Elements', 'ein winziger Planet', 'ein Molekül', 'eine Zelle'], p: 15 },
+  { q: 'Was ist ein Molekül?', a: ['zwei oder mehr verbundene Atome', 'ein einzelnes Atom', 'ein Elektron', 'eine Zelle'], p: 15 },
+  { q: 'Was passiert bei der Photosynthese?', a: ['Pflanzen machen aus Licht, Wasser und CO₂ Zucker', 'Pflanzen atmen nur', 'Pflanzen wachsen nur bei Mondlicht', 'Pflanzen erzeugen Licht'], p: 20 },
+  { q: 'Was ist ein Katalysator?', a: ['ein Stoff, der eine Reaktion beschleunigt, ohne selbst verbraucht zu werden', 'ein Stoff, der verschwindet', 'ein Stoff, der kühlt', 'ein Behälter'], p: 25 },
+  { q: 'Wie heißt das chemische Symbol für Blei?', a: ['Pb', 'Bl', 'Pt', 'Bi'], p: 20 },
+  { q: 'Was ist Zitronensäure?', a: ['eine schwache Säure', 'ein Gas', 'ein Metall', 'ein Salz'], p: 10 },
+  { q: 'Was entsteht, wenn Metall lange an Luft und Feuchtigkeit liegt?', a: ['Rost', 'Staub', 'Silber', 'Edelstein'], p: 10 },
+  // ===== Biologie (175-200) =====
+  { q: 'Wie heißt der Prozess, bei dem Pflanzen Licht in Energie umwandeln?', a: ['Photosynthese', 'Atmung', 'Verdauung', 'Transpiration'], p: 10 },
+  { q: 'Welcher grüne Farbstoff macht Pflanzen grün?', a: ['Chlorophyll', 'Carotin', 'Melanin', 'Hämoglobin'], p: 15 },
+  { q: 'Welches Organ pumpt das Blut durch den Körper?', a: ['das Herz', 'die Lunge', 'die Leber', 'der Magen'], p: 10 },
+  { q: 'Welches Organ nimmt Sauerstoff aus der Luft auf?', a: ['die Lunge', 'der Magen', 'die Niere', 'die Leber'], p: 10 },
+  { q: 'Welches Organ filtert das Blut und bildet Urin?', a: ['die Niere', 'die Leber', 'das Herz', 'der Darm'], p: 15 },
+  { q: 'Was ist das größte Organ des Menschen?', a: ['die Haut', 'die Leber', 'das Gehirn', 'die Lunge'], p: 10 },
+  { q: 'Wie viele Herzkammern hat das menschliche Herz?', a: ['vier', 'zwei', 'drei', 'sechs'], p: 15 },
+  { q: 'Was sind Insekten?', a: ['Tiere mit sechs Beinen', 'Tiere mit acht Beinen', 'Tiere ohne Beine', 'Tiere mit Flügeln'], p: 10 },
+  { q: 'Wie viele Beine hat eine Spinne?', a: ['acht', 'sechs', 'zehn', 'vier'], p: 10 },
+  { q: 'Was ist ein Virus?', a: ['ein Erreger, der sich nur in Wirtszellen vermehrt', 'ein Bakterium', 'eine Zelle', 'ein Pilz'], p: 20 },
+  { q: 'Was sind Bakterien?', a: ['einzellige Lebewesen', 'Viren', 'Pilze', 'Vielzeller'], p: 15 },
+  { q: 'Welches ist das größte Säugetier der Welt?', a: ['der Blauwal', 'der Elefant', 'das Nilpferd', 'der Orca'], p: 10 },
+  { q: 'Welches ist das größte Landtier der Welt?', a: ['der afrikanische Elefant', 'die Giraffe', 'das Nilpferd', 'der Strauß'], p: 10 },
+  { q: 'Welches ist das schnellste Landtier der Welt?', a: ['der Gepard', 'der Löwe', 'die Antilope', 'das Pferd'], p: 10 },
+  { q: 'Welches Säugetier kann wirklich fliegen?', a: ['die Fledermaus', 'der Papagei', 'das Eichhörnchen', 'der Marder'], p: 10 },
+  { q: 'Welche Säugetiere legen Eier?', a: ['Schnabeltier und Ameisenigel', 'Hunde und Katzen', 'Kühe und Schweine', 'Delfine'], p: 20 },
+  { q: 'Wie nennt man den Übergang von Raupe zu Schmetterling?', a: ['Verpuppung (Metamorphose)', 'Häutung', 'Migration', 'Paarung'], p: 10 },
+  { q: 'Wie heißt der Nachwuchs eines Frosches zunächst?', a: ['Kaulquappe', 'Froschbaby', 'Mini-Frosch', 'Quappchen'], p: 10 },
+  { q: 'Welcher Laubbaum ist in deutschen Wäldern am häufigsten?', a: ['die Buche', 'die Eiche', 'die Tanne', 'die Kiefer'], p: 15 },
+  { q: 'Was ist ein Nadelbaum?', a: ['ein Baum mit Nadeln statt Blättern', 'ein Baum mit großen Blättern', 'ein Strauch', 'ein Pilz'], p: 10 },
+  { q: 'Wie nennt man Bäume, die im Winter ihr Laub verlieren?', a: ['Laubbäume', 'Nadelbäume', 'Tropenbäume', 'immergrüne Bäume'], p: 10 },
+  { q: 'Was ist Honig?', a: ['Nahrung aus Blütennektar, von Bienen gemacht', 'Baumsaft', 'ein Milchprodukt', 'reiner Fruchtzucker'], p: 10 },
+  { q: 'Was ist die Bienenkönigin?', a: ['das einzige weibliche Tier im Bienenvolk, das Eier legt', 'die einzige Biene, die sticht', 'die einzige Biene, die sammelt', 'die einzige Biene, die tötet'], p: 15 },
+  { q: 'Wie viele Knochen hat ein erwachsener Mensch ungefähr?', a: ['206', '100', '350', '512'], p: 15 },
+  { q: 'Welches Organ steuert den Körper und ermöglicht das Denken?', a: ['das Gehirn', 'das Herz', 'die Lunge', 'die Leber'], p: 10 },
+  { q: 'Was ist der Stoffwechsel?', a: ['alle chemischen Vorgänge im Körper', 'nur die Bewegung', 'nur die Atmung', 'nur das Wachstum'], p: 15 },
+  { q: 'Wie nennt man Tiere, die im Wasser und an Land leben?', a: ['Amphibien', 'Reptilien', 'Säugetiere', 'Vögel'], p: 10 },
+  { q: 'Wie heißt der Stoff, mit dem das Blut Sauerstoff transportiert?', a: ['Hämoglobin', 'Chlorophyll', 'Insulin', 'Kollagen'], p: 20 }
 ];
 function makeExtraAnswers() {
   var answers=[extraProduct];
@@ -1539,8 +1780,8 @@ function renderExtraAnswers() {
     var btn=document.createElement('button');
     btn.type='button'; btn.className='extra-answer'; btn.textContent=value;
     btn.disabled=extraGameFinished;
-    if (extraGameFinished && value===extraProduct) btn.classList.add('correct');
-    if (extraGameFinished && value===extraSelectedAnswer && value!==extraProduct) btn.classList.add('incorrect');
+    if (extraGameFinished && (''+value)===extraCorrectText) btn.classList.add('correct');
+    if (extraGameFinished && value===extraSelectedAnswer && (''+value)!==extraCorrectText) btn.classList.add('incorrect');
     btn.addEventListener('click',function(){ answerExtraGame(value); });
     box.appendChild(btn);
   });
@@ -1554,24 +1795,29 @@ function startExtraGame(group) {
   stopTimer(); paused=true;
   extraGameActive=true; extraGameFinished=false; extraGameGroup=group;
   extraGameTimeLeft=EXTRA_GAME_TIME; extraSelectedAnswer=null; lastExtraGameResult='';
+  if ($('extraPointsClip')) { $('extraPointsClip').classList.remove('correct','wrong'); }
   extraGameKind=Math.random()<0.5 ? 'math' : 'gk';
   if (extraGameKind==='math') {
     extraFactorA=rnd(4,15); extraFactorB=rnd(1,15); extraProduct=extraFactorA*extraFactorB;
     extraAnswers=makeExtraAnswers();
     extraCorrectText=''+extraProduct;
+    extraBonusPoints=10;
+    $('extraPointsClipValue').textContent=extraBonusPoints;
     $('extraGameTitle').textContent='Blitz-1×1 für '+groupNames[group];
     $('extraGameQuestion').classList.remove('gk');
     $('extraGameQuestion').textContent=extraFactorA+' × '+extraFactorB;
   } else {
     var gk=EXTRA_GK[rnd(0,EXTRA_GK.length-1)];
     extraCorrectText=gk.a[0];
+    extraBonusPoints=gk.p;
+    $('extraPointsClipValue').textContent=extraBonusPoints;
     extraAnswers=shuffle(gk.a.slice());
     $('extraGameTitle').textContent='Blitz-Quiz für '+groupNames[group];
     $('extraGameQuestion').classList.add('gk');
     $('extraGameQuestion').textContent=gk.q;
   }
   $('extraGameOwner').textContent=groupNames[otherGroup(group)]+' hat die Strafzeit ausgelöst. Ihr spielt jetzt um 10 Bonuspunkte.';
-  $('extraGameMsg').textContent='Richtig = 10 Bonuspunkte. Das Hauptspiel ist pausiert.';
+  $('extraGameMsg').textContent='Richtig = '+extraBonusPoints+' Bonuspunkte. Das Hauptspiel ist pausiert.';
   renderExtraAnswers(); updateExtraGameTimer();
   $('extraGameOverlay').classList.add('show');
   renderBalls(); updateTimer(); updateControls(); playCashGong();
@@ -1587,20 +1833,31 @@ function answerExtraGame(value) {
   if (!extraGameActive || extraGameFinished) return;
   extraSelectedAnswer=value;
   if ((''+value)===extraCorrectText) {
-    groupPoints[extraGameGroup]+=10; updateGroupBoard(); playCorrect();
+    groupPoints[extraGameGroup]+=extraBonusPoints; updateGroupBoard(); playCorrect(); launchConfetti();
+    setPointsClip('+'+extraBonusPoints,'correct');
     finishExtraGame('correct');
   } else {
-    playWrong(); finishExtraGame('wrong');
+    playWrong(); setPointsClip('0','wrong');
+    finishExtraGame('wrong');
   }
+}
+function setPointsClip(text, cls) {
+  var clip=$('extraPointsClip');
+  if (!clip) return;
+  $('extraPointsClipValue').textContent=text;
+  clip.classList.remove('correct','wrong');
+  void clip.offsetWidth;
+  clip.classList.add(cls);
 }
 function finishExtraGame(result) {
   if (!extraGameActive || extraGameFinished) return;
   extraGameFinished=true; lastExtraGameResult=result;
+  if (result==='timeout') setPointsClip('0','wrong');
   if (extraGameInt) { clearInterval(extraGameInt); extraGameInt=null; }
-  var resultText=result==='correct' ? 'Richtig! +10 Bonuspunkte für '+groupNames[extraGameGroup]+'.' : result==='wrong' ? 'Leider falsch. Richtig wäre '+extraCorrectText+'. Keine Bonuspunkte.' : result==='timeout' ? 'Zeit um! Richtig wäre '+extraCorrectText+'. Keine Bonuspunkte.' : 'Zusatzspiel beendet. Keine Bonuspunkte.';
+  var resultText=result==='correct' ? 'Richtig! +'+extraBonusPoints+' Bonuspunkte für '+groupNames[extraGameGroup]+'.' : result==='wrong' ? 'Leider falsch. Richtig wäre '+extraCorrectText+'. Keine Bonuspunkte.' : result==='timeout' ? 'Zeit um! Richtig wäre '+extraCorrectText+'. Keine Bonuspunkte.' : 'Zusatzspiel beendet. Keine Bonuspunkte.';
   $('extraGameMsg').textContent=resultText;
   renderExtraAnswers(); updateExtraGameTimer();
-  extraGameCloseTimeout=setTimeout(closeExtraGame,result==='skipped'?0:1300);
+  extraGameCloseTimeout=setTimeout(closeExtraGame,result==='skipped'?0:3000);
 }
 function skipExtraGame() {
   if (!extraGameActive) return;
@@ -1651,13 +1908,29 @@ function startTimer() {
   },1000);
 }
 function displaySolutionExpression() {
-  var el=$('solutionExpression');
-  el.textContent='Mögliche Lösung: '+targetSolutionExpression;
-  el.classList.add('show');
+  var cell=$('solutionCell');
+  if (!cell) return;
+  var html='';
+  for (var i=0;i<targetSolutionSteps.length;i++) {
+    var parts=targetSolutionSteps[i].split(' = ');
+    var res=parts[1];
+    var m=parts[0].match(/^(.*?) (\+|−|×|:) (.*)$/);
+    if (!m) continue;
+    var a=(i===0)
+      ? '<span class="mini-ball">'+m[1]+'</span>'
+      : '<span class="solution-result">'+m[1]+'</span>';
+    html+='<div class="solution-step">'+a+
+      '<span class="solution-op">'+m[2]+'</span>'+
+      '<span class="mini-ball">'+m[3]+'</span>'+
+      '<span class="solution-op">=</span>'+
+      '<span class="solution-result">'+res+'</span></div>';
+  }
+  cell.innerHTML=html;
 }
 function hideSolutionExpression() {
-  var el=$('solutionExpression');
-  el.textContent=''; el.classList.remove('show');
+  var cell=$('solutionCell');
+  if (!cell) return;
+  cell.innerHTML='';
 }
 function finishTask(result) {
   if (evaluated) return;
@@ -1705,7 +1978,7 @@ function startBonusCountdown() {
     if (bonusTimeLeft<=0) {
       stopBonusTimer();
       applyPenaltyAfterBonus();
-    } else setMsg('Antwortzeit: '+bonusTimeLeft+' Sekunden – bitte Richtig oder Falsch wählen.','info');
+    }
   },1000);
 }
 function stopBonusTimer() {
@@ -1725,7 +1998,6 @@ function foundSolution() {
   $('bonusTimer').classList.add('show');
   $('judgeControls').classList.add('show');
   updateTimer(); updateControls();
-  setMsg('Antwortzeit: '+bonusTimeLeft+' Sekunden – bitte Richtig oder Falsch wählen.','info');
   startBonusCountdown();
   setTimeout(function(){$('correctBtn').focus();},20);
 }
@@ -1959,7 +2231,7 @@ window.__gameProbe=function(){
     gameActive:gameActive,paused:paused,evaluated:evaluated,taskType:taskType,numbers:numbers.slice(),
     targetDivisor:targetDivisor,factorA:factorA,factorB:factorB,product:product,gcdA:gcdA,gcdB:gcdB,
     correctNumbers:correctNumbers.slice(),selected:selected.slice(),targetValue:targetValue,
-    solutionNumbers:solutionNumbers.slice(),solutionIndices:solutionIndices.slice(),solutionExpression:targetSolutionExpression,
+    solutionNumbers:solutionNumbers.slice(),solutionIndices:solutionIndices.slice(),solutionExpression:targetSolutionExpression,solutionSteps:targetSolutionSteps.slice(),
     solutionRevealed:solutionRevealed,bonusActive:bonusActive,bonusTimeLeft:bonusTimeLeft,
     multiplicationSeen:Object.keys(multiplicationSeen).length,multiplicationCorrect:multiplicationStats.correct,
     multiplicationErrors:multiplicationStats.errors,multiplicationQueue:multiplicationQueue.length,
@@ -1970,7 +2242,7 @@ window.__gameProbe=function(){
     extraGameActive:extraGameActive,extraGameFinished:extraGameFinished,extraGameGroup:extraGameGroup,
     extraGameTimeLeft:extraGameTimeLeft,extraFactorA:extraFactorA,extraFactorB:extraFactorB,
     extraProduct:extraProduct,extraAnswers:extraAnswers.slice(),extraSelectedAnswer:extraSelectedAnswer,
-    lastExtraGameResult:lastExtraGameResult
+    lastExtraGameResult:lastExtraGameResult,extraBonusPoints:extraBonusPoints
   };
 };
 
